@@ -18,16 +18,16 @@ export function nest(dr, ink) {
     if (ell(x, y, 100, 100, 91, 91) > 0.95) return 0;
     const a = Math.atan2(y - 100, x - 100), r = Math.hypot(x - 100, y - 100);
     return Math.max(0, 0.3 + 0.45 * Math.sin(a * 5 + r * 0.9));
-  }, { circles: [100, 100], r0: 69, r1: 90, a0: 0, a1: 2 * Math.PI, sp: 4 });
+  }, { circles: [100, 100], r0: 69, r1: 90, a0: 0, a1: 2 * Math.PI + 0.03, sp: 4 });
   dr.outline(rim, ink, 2.6);
   dr.path(hollow, { fill: ink });
   // Two eggs, one smaller, the small one across the big one's foot (Juan: three or four look
   // like a flower; side by side they look like eyes).
-  for (const [x, y, a, size] of [[84, 92, 1.95, 1.68], [128, 128, 0.35, 1.18]]) {
+  for (const [x, y, a, size] of [[83, 91, 1.95, 1.66], [126, 126, 0.35, 1.14]]) {
     const egg = EGG(x, y, a, size);
     dr.path(egg, { fill: PAPER });
     dr.outline(egg, ink, 2.8);
-    for (const [u, v, r] of [[14, -10, 3.6], [3, 8, 3.4], [17, 9, 2.6], [-9, -4, 2.8], [-15, 5, 2]])
+    for (const [u, v, r] of [[9, -11, 3.6], [3, 8, 3.4], [16, 11, 2.6], [-9, -4, 2.8], [-15, 5, 2]])
       dr.circle(x + (u * Math.cos(a) - v * Math.sin(a)) * size, y + (u * Math.sin(a) + v * Math.cos(a)) * size, r * size, { fill: ink });
   }
 }
