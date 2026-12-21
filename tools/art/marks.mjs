@@ -2,13 +2,13 @@
 import { PAPER, ell } from "../../addons/churrinche_kit/art/engraving.mjs";
 
 const EGG = (x, y, a, size) => {
-  // Lapwing eggs are pointed: the narrow end is at u = -30.
+  // A lapwing's egg: the narrow end is at u = -30.
   const c = Math.cos(a), s = Math.sin(a);
   const p = (u, v) => `${(x + (u * c - v * s) * size).toFixed(1)},${(y + (u * s + v * c) * size).toFixed(1)}`;
-  return `M${p(-30, 0)} C${p(-14, -20)} ${p(24, -28)} ${p(27, 0)} C${p(24, 28)} ${p(-14, 20)} ${p(-30, 0)} Z`;
+  return `M${p(-30, 0)} C${p(-30, -13)} ${p(-9, -23)} ${p(6, -23)} C${p(20, -23)} ${p(28, -13)} ${p(28, 0)} C${p(28, 13)} ${p(20, 23)} ${p(6, 23)} C${p(-9, 23)} ${p(-30, 13)} ${p(-30, 0)} Z`;
 };
 
-/** A scrape in the ground ringed with straw, dark inside so that the pale mottled eggs stand out. */
+/** A scrape in the ground ringed with straw, dark inside so that the two pale mottled eggs stand out. */
 export function nest(dr, ink) {
   const rim = "M100,10 C154,8 192,46 191,101 C190,156 154,191 99,191 C44,191 9,155 10,99 C11,45 46,11 100,10 Z";
   const hollow = "M100,36 C140,34 166,62 165,101 C164,140 138,165 99,165 C61,165 35,139 36,99 C37,60 62,37 100,36 Z";
@@ -21,15 +21,14 @@ export function nest(dr, ink) {
   }, { circles: [100, 100], r0: 69, r1: 90, a0: 0, a1: 2 * Math.PI, sp: 4 });
   dr.outline(rim, ink, 2.6);
   dr.path(hollow, { fill: ink });
-  for (let k = 0; k < 4; k++) {
-    // Four eggs, points together, turned so that they never look like a face or a flower.
-    const a = 0.45 + (k * Math.PI) / 2 + [0, 0.12, -0.08, 0.1][k], size = 1.12;
-    const x = 100 + Math.cos(a) * 32, y = 100 + Math.sin(a) * 32;
+  // Two eggs, one smaller, the small one across the big one's foot (Juan: three or four look
+  // like a flower; side by side they look like eyes).
+  for (const [x, y, a, size] of [[84, 92, 1.95, 1.68], [128, 128, 0.35, 1.18]]) {
     const egg = EGG(x, y, a, size);
     dr.path(egg, { fill: PAPER });
-    dr.outline(egg, ink, 2);
-    for (const [u, v, r] of [[14, -9, 4.4], [2, 7, 4], [18, 8, 3.2], [-10, -5, 3]])
-      dr.circle(x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a), r, { fill: ink });
+    dr.outline(egg, ink, 2.8);
+    for (const [u, v, r] of [[14, -10, 3.6], [3, 8, 3.4], [17, 9, 2.6], [-9, -4, 2.8], [-15, 5, 2]])
+      dr.circle(x + (u * Math.cos(a) - v * Math.sin(a)) * size, y + (u * Math.sin(a) + v * Math.cos(a)) * size, r * size, { fill: ink });
   }
 }
 
