@@ -72,4 +72,4 @@
 
 - [x] Tests: grounds distinct, neighbours never a pair listed in `Grounds.SIMILAR`; `cell_at` at corners and outside; rebuilt SVGs identical to the committed ones.
 - [x] Fail, implement, pass; render 10×10 and 7×7 at 1080 px wide, plus greyscale; look at them and fix; commit.
-- [ ] **Stop: art checkpoint 1 with Juan.**
+- [x] **Stop: art checkpoint 1 with Juan.** Approved 2026-12-21.

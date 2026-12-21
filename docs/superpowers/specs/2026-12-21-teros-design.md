@@ -198,3 +198,4 @@ Ends at a **release candidate**, as with Comealfajores: the game complete, check
 - **2026-12-19 Structure:** a trail of numbered boards plus one daily board with a streak.
 - **2026-12-21 Design approved** (Juan).
 - **2026-12-21 Art checkpoint 1:** the ten grounds and their colours, and the footprints, approved. The nest: two eggs, one smaller (three or four looked like a flower); redrawn, waiting for Juan.
+- **2026-12-21 Nest approved** (Juan): art checkpoint 1 is done.
