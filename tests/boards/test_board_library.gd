@@ -95,3 +95,11 @@ func test_days_before_and_after_the_list() -> void:
 	assert_eq(_library.daily(-16).n, 9, "Saturday 2026-12-19")
 	assert_eq(_library.daily(728).text(), _library.daily(0).text())
 	assert_eq(_library.daily_grade(-1), &"hard", "a Sunday")
+
+
+func test_dates_go_back_and_forth() -> void:
+	assert_eq(BoardLibrary.date_of(0), {"year": 2027, "month": 1, "day": 4, "weekday": 0})
+	assert_eq(BoardLibrary.date_of(-16), {"year": 2026, "month": 12, "day": 19, "weekday": 5})
+	for day in range(-800, 1600, 37):
+		var d := BoardLibrary.date_of(day)
+		assert_eq(BoardLibrary.day_number(d.year, d.month, d.day), day)

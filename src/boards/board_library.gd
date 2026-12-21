@@ -46,6 +46,18 @@ static func day_number(year: int, month: int, day: int) -> int:
 	return int(Time.get_unix_time_from_datetime_dict(date)) / SECONDS_PER_DAY - FIRST_DAY
 
 
+## The date of a day number: {"year", "month", "day"} (and the weekday, 0 = Monday).
+static func date_of(day: int) -> Dictionary:
+	var date := Time.get_date_dict_from_unix_time((day + FIRST_DAY) * SECONDS_PER_DAY)
+	return {"year": date.year, "month": date.month, "day": date.day, "weekday": posmod(day, 7)}
+
+
+## Today, by this device's clock.
+static func today() -> int:
+	var now := Time.get_date_dict_from_system()
+	return day_number(now.year, now.month, now.day)
+
+
 static func _board(entry: Array) -> Board:
 	var nests := PackedInt32Array()
 	for digit: String in entry[1]:

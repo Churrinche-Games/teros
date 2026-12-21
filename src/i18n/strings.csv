@@ -1,0 +1,55 @@
+keys,es,en
+TITLE,Teros,Teros
+SETTINGS_TITLE,Ajustes,Settings
+HOW_TO_PLAY,Cómo se juega,How to play
+TODAY_TITLE,El nido de hoy,Today's nest
+PLAY,Jugar,Play
+KEEP_PLAYING,Seguir,Continue
+PLAY_AGAIN,Jugar de nuevo,Play again
+CALENDAR,Calendario,Calendar
+STREAK_NONE,Resolvelo hoy y empezá una racha.,Solve it today to start a streak.
+STREAK_ONE,Racha: 1 día,Streak: 1 day
+STREAK_MANY,Racha: %d días,Streak: %d days
+NEXT_NEST,Jugar el nido %d,Play nest %d
+TRAIL_DONE,Recorriste todo el campo,You crossed the whole field
+NEST_NUMBER,Nido %d,Nest %d
+NESTS_COUNT,Nidos: %d de %d,Nests: %d of %d
+UNDO,Deshacer,Undo
+HINT,Pista,Hint
+HINT_APPLY,Hacelo,Do it
+RESTART,Reiniciar,Restart
+RESTART_TITLE,¿Empezar de nuevo?,Start over?
+RESTART_TEXT,Se borra todo lo que pusiste en este campo.,Everything you placed on this field is cleared.
+WIN_TITLE,¡Nacieron los pichones!,The chicks have hatched!
+WIN_TRAIL,Nido %d resuelto.,Nest %d solved.
+WIN_DAY,Resolviste el nido del %s.,You solved the nest for %s.
+WIN_FLOWER,Sin pistas: te ganaste una flor.,No hints: you earned a flower.
+WIN_NEXT,Siguiente nido,Next nest
+WIN_HOME,Volver al campo,Back to the field
+WIN_ALL,Ese era el último nido del campo. ¡Gracias por jugar! Mañana hay otro nido del día.,That was the last nest in the field. Thanks for playing! There is a new daily nest tomorrow.
+LESSON_1,"Hay un solo nido en cada fila, en cada columna y en cada territorio. Tocá dos veces una celda para poner un nido.","There is one nest in every row, every column and every territory. Tap a cell twice to place a nest."
+LESSON_2,"Los nidos no se tocan, ni en diagonal. Tocá una vez para descartar una celda.","Nests never touch, not even diagonally. Tap once to rule a cell out."
+LESSON_3,"Arrastrá el dedo para descartar varias celdas. Si te trabás, pedí una pista.","Drag to rule out several cells. If you get stuck, ask for a hint."
+HELP_1,"Encontrá dónde anida cada tero: un solo nido en cada fila, en cada columna y en cada territorio.","Find where each tero nests: one nest in every row, every column and every territory."
+HELP_2,"Los nidos no se tocan, ni en diagonal. Si ponés dos que no pueden estar juntos, los teros protestan.","Nests never touch, not even diagonally. Place two that can't be together and the teros protest."
+HELP_3,"Un toque descarta la celda, otro pone un nido y otro la vacía. Arrastrá para descartar varias.","One tap rules a cell out, another places a nest, another empties it. Drag to rule out several."
+HELP_4,"Siempre se puede resolver pensando, sin adivinar. Sin pistas, te ganás una flor.","Every field can be solved by thinking, never by guessing. Use no hints and you earn a flower."
+HELP_KEYS,"Teclado: flechas para moverte, espacio para marcar, U para deshacer, H para una pista.","Keyboard: arrows to move, space to mark, U to undo, H for a hint."
+HINT_ONLY_ROW,A esta fila le queda un solo lugar: ahí va el nido.,This row has only one place left: the nest goes there.
+HINT_ONLY_COLUMN,A esta columna le queda un solo lugar: ahí va el nido.,This column has only one place left: the nest goes there.
+HINT_ONLY_TERRITORY,A este territorio le queda un solo lugar: ahí va el nido.,This territory has only one place left: the nest goes there.
+HINT_FITS_ROW,"El nido de esta fila cae siempre en el mismo territorio: descartá el resto del territorio.","This row's nest always falls in the same territory: rule out the rest of the territory."
+HINT_FITS_COLUMN,"El nido de esta columna cae siempre en el mismo territorio: descartá el resto del territorio.","This column's nest always falls in the same territory: rule out the rest of the territory."
+HINT_FITS_TERRITORY,"Este territorio entra en una sola línea y su nido va ahí: descartá el resto de la línea.","This territory fits in a single line, so its nest goes there: rule out the rest of the line."
+HINT_ROOM_ROW,Un nido en las celdas marcadas dejaría a esta fila sin lugar: descartalas.,A nest in the marked cells would leave this row with no room: rule them out.
+HINT_ROOM_COLUMN,Un nido en las celdas marcadas dejaría a esta columna sin lugar: descartalas.,A nest in the marked cells would leave this column with no room: rule them out.
+HINT_ROOM_TERRITORY,Un nido en las celdas marcadas dejaría a este territorio sin lugar: descartalas.,A nest in the marked cells would leave this territory with no room: rule them out.
+HINT_GROUP_ROW,"Estas filas se reparten la misma cantidad de territorios: ahí van sus nidos, descartá el resto.","These rows share as many territories as there are rows: their nests go there, rule out the rest."
+HINT_GROUP_COLUMN,"Estas columnas se reparten la misma cantidad de territorios: ahí van sus nidos, descartá el resto.","These columns share as many territories as there are columns: their nests go there, rule out the rest."
+HINT_GROUP_TERRITORY,"Estos territorios se reparten la misma cantidad de líneas: ahí van sus nidos, descartá el resto.","These territories share as many lines as there are territories: their nests go there, rule out the rest."
+HINT_WRONG_NEST,Acá no hay ningún nido: sacalo.,There is no nest here: take it out.
+HINT_WRONG_MARK,Esta celda no se puede descartar: vaciala.,This cell can't be ruled out: empty it.
+WEEKDAYS,lun|mar|mié|jue|vie|sáb|dom,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+MONTHS,enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre,January|February|March|April|May|June|July|August|September|October|November|December
+DATE,{weekday} {day} de {month},"{weekday}, {month} {day}"
+DATE_SHORT,{day} de {month},{month} {day}

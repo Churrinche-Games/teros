@@ -29,12 +29,18 @@ GUT exits 0 when a test script fails to parse, so use `tools/check.sh`, not bare
 ## Architecture
 
 ```
-project.godot          portrait 720x1280, mobile renderer; main scene src/main/main.tscn
+project.godot          portrait 720x1280, mobile renderer; main scene src/screen/app.tscn
 src/engine/            pure logic: board.gd, solver.gd (one solution?), logic.gd (explained steps: grades
                        and hints), generator.gd, rng.gd (Mulberry32)
 src/boards/            boards.json (generated, committed; published boards never change) and
                        board_library.gd (trail, daily boards, day numbers)
 src/board/             board_view.gd (draws a board), grounds.gd (each territory's ground), art/ (generated)
+src/play/              the rules: play_state.gd (taps, strokes, undo, clashes, hints), hint.gd,
+                       game_store.gd (solved boards, days, streak, half-done boards, settings)
+src/screen/            app.gd (the only one that writes the store: pages, sheets, Back) and its pages:
+                       home_page.gd + trail_view.gd, play_page.gd, calendar_page.gd + month_view.gd
+src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
+tools/shots/           screenshots.gd: every screen, any size and language
 tools/boards/          build_boards.gd: rebuilds boards.json, the same on every run (about a minute)
 tools/art/             grounds.mjs, marks.mjs, build.mjs (SVGs); board_sheet.gd (review sheet PNG)
 tests/                 GUT tests mirroring src/
