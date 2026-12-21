@@ -246,7 +246,7 @@ func _save_board(state: PlayState, id: String) -> void:
 
 
 func _ask_restart(play: PlayPage) -> void:
-	if play.state().is_empty():
+	if play.state().is_empty() or play.state().is_solved():
 		return
 	var ask := _open_sheet()
 	ask.add_title(tr("RESTART_TITLE"))
@@ -354,6 +354,9 @@ func _ask_leave() -> void:
 
 
 func show_settings() -> void:
+	# The win sheet is on its way.
+	if play_page() and play_page().board_view().is_hatching():
+		return
 	var s := _open_sheet()
 	s.add_title(tr("SETTINGS_TITLE"))
 	s.add_check(tr("KIT_MUSIC"), _store.settings().music, _switch.bind("music"))

@@ -218,6 +218,8 @@ func _draw_chicks(s: float) -> void:
 		if age <= 0.0:
 			continue
 		var centre := _cell_rect(order[i]).get_center()
+		# The eggs are gone: the nest's dark hollow sets the pale chick off.
+		draw_circle(centre, s * 0.265, LINE, true, -1, true)
 		# Out of the nest with a little overshoot.
 		var grown := 1.0 + 2.2 * pow(age - 1.0, 3) + 1.2 * pow(age - 1.0, 2)
 		var tall := s * 0.92 * grown

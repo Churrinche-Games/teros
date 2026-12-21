@@ -21,6 +21,9 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 tools/check.sh   # everything: import, GUT tests, shell tests, lint, format. Must pass before work is done.
 node tools/art/build.mjs   # rebuild the board's art into src/board/art
 $GODOT --headless --path . -s tools/boards/build_boards.gd   # rebuild the shipped boards
+node tools/sound/build.mjs   # rebuild the sounds into src/sound
+tools/store.sh   # store graphics and screenshots into build/store, then checks them (opens a window)
+tools/clip.sh    # the gameplay clip, both languages, into build/store (opens a window; run it after store.sh)
 tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
 ```
 
@@ -41,8 +44,13 @@ src/screen/            app.gd (the only one that writes the store: pages, sheets
                        home_page.gd + trail_view.gd, play_page.gd, calendar_page.gd + month_view.gd
 src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
 tools/shots/           screenshots.gd: every screen, any size and language
+src/birds/             birds.gd and art/ (generated): the tero, its chick, the mburucuyá
+src/sound/             effects and music WAVs (generated: tools/sound/build.mjs with the kit's synth)
+src/brand/             icons, feature graphic, the mute button's speakers (generated: tools/art/brand.mjs)
+tools/clip/            the gameplay clip's script (clip_plan.gd, tested) and its runner
+docs/store/, docs/privacy-policy.md, docs/release-checklist.md   listing texts, policy, the release steps
 tools/boards/          build_boards.gd: rebuilds boards.json, the same on every run (about a minute)
-tools/art/             grounds.mjs, marks.mjs, build.mjs (SVGs); board_sheet.gd (review sheet PNG)
+tools/art/             grounds.mjs, marks.mjs, birds.mjs, build.mjs (SVGs), brand.mjs, render_store.gd; board_sheet.gd (review sheet PNG)
 tests/                 GUT tests mirroring src/
 addons/churrinche_kit/ the kit (vendored, see Repo)
 addons/gut/            GUT (vendored with the kit)
@@ -56,6 +64,8 @@ docs/superpowers/      specs/ and plans/
 - **TDD is the rule:** write a failing test first, watch it fail, then write the minimal code to pass.
 - Feature folders in `src/`; tests in `tests/` mirroring them. Pure logic in plain `RefCounted` scripts, out of nodes and scenes.
 - Static typing in GDScript everywhere.
+- Art and sound are generated: change the scripts and rebuild, never edit the outputs; the shell tests fail when they disagree.
+- The scream answers only to visible rules, never to the solution; keep it that way.
 - Art follows the kit's engraving style (design doc, Art direction; reference `~/src/game-kit/tools/art/engraving-study.html`).
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
 - Keystores and passwords never enter the repo.

@@ -57,3 +57,15 @@ func test_keyboard() -> void:
 	assert_eq(page.state().ruled_out[6], 1)
 	page.key(KEY_U)
 	assert_eq(page.state().ruled_out[6], 0)
+
+
+func test_restart_and_settings_wait_for_the_chicks() -> void:
+	var app := _app()
+	app.instant_win = false
+	_solve(app)
+	_press(app, "Restart")
+	assert_null(app.sheet())
+	app.show_settings()
+	assert_null(app.sheet())
+	app.play_page().board_view().finish_hatching()
+	assert_string_contains(_texts(app.sheet()), "The chicks have hatched!")

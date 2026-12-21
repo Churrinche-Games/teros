@@ -199,3 +199,5 @@ Ends at a **release candidate**, as with Comealfajores: the game complete, check
 - **2026-12-21 Design approved** (Juan).
 - **2026-12-21 Art checkpoint 1:** the ten grounds and their colours, and the footprints, approved. The nest: two eggs, one smaller (three or four looked like a flower); redrawn, waiting for Juan.
 - **2026-12-21 Nest approved** (Juan): art checkpoint 1 is done.
+- **2026-12-21 Art checkpoint 2 skipped:** Juan asked for the drawings and everything else before checking, so he reviews the birds on the finished release candidate.
+- **2026-12-21 Seen while building** (my calls): a solved board is marked with its chick on the trail and in the calendar; the mute and settings buttons are icons on every page, so long dates fit; the calendar is a page of its own.

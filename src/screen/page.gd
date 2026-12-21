@@ -11,8 +11,8 @@ const HEADER_H := 80.0
 ## Buttons are at least 48 dp tall.
 const BUTTON_H := 96.0
 
-const SOUND_ON := preload("res://src/screen/sound-on.svg")
-const SOUND_OFF := preload("res://src/screen/sound-off.svg")
+const SOUND_ON := preload("res://src/brand/sound-on.svg")
+const SOUND_OFF := preload("res://src/brand/sound-off.svg")
 
 var _title: Label
 var _mute: Button

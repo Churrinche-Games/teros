@@ -6,6 +6,9 @@ config_version=5
 
 config/name="Teros"
 config/version="0.1.0"
+boot_splash/bg_color=Color(0.94509804, 0.9019608, 0.8392157, 1)
+boot_splash/show_image=false
+config/icon="res://src/brand/icon.svg"
 run/main_scene="res://src/screen/app.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/quit_on_go_back=false
