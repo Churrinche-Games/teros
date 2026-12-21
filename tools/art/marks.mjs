@@ -27,7 +27,7 @@ export function nest(dr, ink) {
     const egg = EGG(x, y, a, size);
     dr.path(egg, { fill: PAPER });
     dr.outline(egg, ink, 2.8);
-    for (const [u, v, r] of [[9, -11, 3.6], [3, 8, 3.4], [16, 11, 2.6], [-9, -4, 2.8], [-15, 5, 2]])
+    for (const [u, v, r] of [[18, -3, 3.6], [3, 8, 3.4], [16, 11, 2.6], [-9, -4, 2.8], [-15, 5, 2]])
       dr.circle(x + (u * Math.cos(a) - v * Math.sin(a)) * size, y + (u * Math.sin(a) + v * Math.cos(a)) * size, r * size, { fill: ink });
   }
 }
