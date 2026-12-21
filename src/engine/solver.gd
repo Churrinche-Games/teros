@@ -2,29 +2,48 @@ class_name Solver
 extends RefCounted
 ## Searches for solutions row by row, to prove that a board has only one.
 
-var _b: Board
+var _n: int
+var _solution: PackedInt32Array
+## The territory of each cell, as a bit.
+var _bits := PackedInt32Array()
+## The territories that end at or above each row: without a nest by then, there is no solution.
+var _due := PackedInt32Array()
 var _nests := PackedInt32Array()
 
 
 ## A solution different from the board's own, as a column per row; empty when there is none.
 static func other_solution(b: Board) -> PackedInt32Array:
 	var s := Solver.new()
-	s._b = b
-	return s._nests if s._search(0, 0, 0) else PackedInt32Array()
+	s._read(b)
+	return s._nests if s._search(0, 0, 0, -2) else PackedInt32Array()
 
 
-func _search(row: int, columns: int, used: int) -> bool:
-	var n := _b.n
-	if row == n:
-		return _nests != _b.solution
-	for c in n:
-		var territory := 1 << _b.territories[row * n + c]
-		if columns & (1 << c) or used & territory:
+func _read(b: Board) -> void:
+	_n = b.n
+	_solution = b.solution
+	_nests.resize(_n)
+	for territory in b.territories:
+		_bits.append(1 << territory)
+	var below := 0
+	_due.resize(_n)
+	for row in range(_n - 1, -1, -1):
+		_due[row] = ((1 << _n) - 1) & ~below
+		for column in _n:
+			below |= _bits[row * _n + column]
+
+
+func _search(row: int, columns: int, used: int, last: int) -> bool:
+	if row == _n:
+		return _nests != _solution
+	var start := row * _n
+	var due := _due[row]
+	for c in _n:
+		var territory := _bits[start + c]
+		if columns & (1 << c) or used & territory or (c - last < 2 and last - c < 2):
 			continue
-		if row > 0 and absi(c - _nests[row - 1]) < 2:
+		if due & ~(used | territory):
 			continue
-		_nests.append(c)
-		if _search(row + 1, columns | (1 << c), used | territory):
+		_nests[row] = c
+		if _search(row + 1, columns | (1 << c), used | territory, c):
 			return true
-		_nests.remove_at(row)
 	return false
