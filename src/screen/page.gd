@@ -4,13 +4,18 @@ extends VBoxContainer
 
 signal back_pressed
 signal settings_pressed
+signal mute_pressed
 
 const GAP := 14
 const HEADER_H := 80.0
 ## Buttons are at least 48 dp tall.
 const BUTTON_H := 96.0
 
+const SOUND_ON := preload("res://src/screen/sound-on.svg")
+const SOUND_OFF := preload("res://src/screen/sound-off.svg")
+
 var _title: Label
+var _mute: Button
 
 
 func _init() -> void:
@@ -34,16 +39,23 @@ func _add_spacer() -> void:
 func _add_header(title: String, with_back: bool) -> void:
 	var row := _add_row(HEADER_H)
 	if with_back:
-		var back := _new_button("", back_pressed.emit)
-		back.icon = preload("res://src/screen/back.svg")
-		back.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		back.custom_minimum_size = Vector2(88, HEADER_H)
-		row.add_child(back)
+		row.add_child(_new_icon_button(preload("res://src/screen/back.svg"), back_pressed.emit))
 	_title = _new_label(title, 44)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	row.add_child(_title)
-	row.add_child(_new_button(tr("SETTINGS_TITLE"), settings_pressed.emit))
+	_mute = _new_icon_button(SOUND_ON, mute_pressed.emit)
+	row.add_child(_mute)
+	var settings := _new_icon_button(
+		preload("res://src/screen/settings.svg"), settings_pressed.emit
+	)
+	settings.tooltip_text = tr("SETTINGS_TITLE")
+	row.add_child(settings)
+
+
+func show_muted(muted: bool) -> void:
+	_mute.icon = SOUND_OFF if muted else SOUND_ON
+	_mute.tooltip_text = tr("SOUND_UNMUTE" if muted else "SOUND_MUTE")
 
 
 func _add_row(height: float) -> HBoxContainer:
@@ -68,4 +80,13 @@ static func _new_button(text: String, on_press: Callable) -> Button:
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(on_press)
+	return b
+
+
+static func _new_icon_button(icon: Texture2D, on_press: Callable) -> Button:
+	var b := _new_button("", on_press)
+	b.icon = icon
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(HEADER_H, HEADER_H)
 	return b

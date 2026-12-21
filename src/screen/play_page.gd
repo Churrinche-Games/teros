@@ -5,6 +5,9 @@ extends Page
 ## After every move.
 signal changed
 signal solved
+## The chicks are out: time for the win sheet.
+signal celebrated
+signal sounded(effect: StringName)
 signal restart_pressed
 
 const COUNT_H := 42.0
@@ -35,6 +38,8 @@ func setup(state: PlayState, title: String, lesson: String) -> void:
 	_board.tapped.connect(tap)
 	_board.stroke_began.connect(_stroke.bind(true))
 	_board.stroke_moved.connect(_stroke.bind(false))
+	_board.chirped.connect(func(i: int) -> void: sounded.emit(StringName("chirp_%d" % (i + 1))))
+	_board.hatched.connect(celebrated.emit)
 	add_child(_board)
 	# A plain Control keeps the text's height from pushing the page: before its first layout, a
 	# wrapping label asks for a line per word.
@@ -75,12 +80,39 @@ func tap(cell: int) -> void:
 	if _board.locked:
 		return
 	_state.tap(cell)
+	if _state.nests.has(cell):
+		_placed(cell)
+	else:
+		sounded.emit(&"mark")
 	_moved()
 
 
 func undo() -> void:
 	if not _board.locked and _state.undo():
+		sounded.emit(&"undo")
 		_moved()
+
+
+## Hatches the eggs of a solved board; `at_once` skips the show.
+func celebrate(at_once: bool) -> void:
+	_board.hatch()
+	if at_once:
+		_board.finish_hatching()
+
+
+## A nest that breaks a rule with others makes all their teros scream. A wrong nest that breaks no
+## rule sounds like any other: nothing here looks at the solution.
+func _placed(cell: int) -> void:
+	var upset := PackedInt32Array()
+	for nest in _state.nests:
+		if _state.board.sees(nest, cell):
+			upset.append(nest)
+	if upset.is_empty():
+		sounded.emit(&"nest")
+		return
+	upset.append(cell)
+	_board.scream(upset)
+	sounded.emit(StringName("scream_%d" % (cell % 3 + 1)))
 
 
 func restart() -> void:
@@ -94,10 +126,13 @@ func press_hint() -> void:
 	if _board.locked:
 		return
 	if _board.hint:
+		var placed := _board.hint.kind == &"place"
 		_state.apply(_board.hint)
+		sounded.emit(&"nest" if placed else &"mark")
 		_moved()
 		return
 	_board.hint = _state.hint()
+	sounded.emit(&"hint")
 	_refresh()
 	changed.emit()
 
@@ -148,21 +183,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _stroke(cell: int, begins: bool) -> void:
+	var before := _state.ruled_out[cell]
 	if begins:
 		_state.stroke_begin(cell)
 	else:
 		_state.stroke_to(cell)
+	if _state.ruled_out[cell] != before:
+		sounded.emit(&"mark")
 	_moved()
 
 
 func _moved() -> void:
 	_board.hint = null
-	var before := _board.clashes
 	_refresh()
-	for cell in _board.clashes:
-		if not before.has(cell):
-			_board.shake()
-			break
 	var done := _state.is_solved()
 	_board.locked = done
 	changed.emit()

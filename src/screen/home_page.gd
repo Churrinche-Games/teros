@@ -47,10 +47,24 @@ func _add_today(store: GameStore, today: int, today_size: int) -> void:
 	var lines := VBoxContainer.new()
 	lines.add_theme_constant_override("separation", 8)
 	card.add_child(lines)
-	lines.add_child(_new_label(tr("TODAY_TITLE"), 36))
+	var top := HBoxContainer.new()
+	lines.add_child(top)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_child(words)
+	var tero := TextureRect.new()
+	tero.texture = Birds.texture(&"tero-calm", false)
+	tero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tero.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tero.custom_minimum_size = Vector2(160, 156)
+	tero.flip_h = true
+	top.add_child(tero)
+	words.add_child(_new_label(tr("TODAY_TITLE"), 36))
 	var size_text := "%d×%d" % [today_size, today_size]
-	lines.add_child(_new_label("%s  ·  %s" % [Dates.long(self, today), size_text], 26))
-	lines.add_child(_new_label(Dates.streak(self, store.streak(today)), 26))
+	words.add_child(_new_label("%s  ·  %s" % [Dates.long(self, today), size_text], 26))
+	var streak := _new_label(Dates.streak(self, store.streak(today)), 26)
+	words.add_child(streak)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", GAP)
 	lines.add_child(row)

@@ -53,3 +53,9 @@ WEEKDAYS,lun|mar|mié|jue|vie|sáb|dom,Mon|Tue|Wed|Thu|Fri|Sat|Sun
 MONTHS,enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre,January|February|March|April|May|June|July|August|September|October|November|December
 DATE,{weekday} {day} de {month},"{weekday}, {month} {day}"
 DATE_SHORT,{day} de {month},{month} {day}
+SOUND_MUTE,Silenciar,Mute
+SOUND_UNMUTE,Activar el sonido,Unmute
+FACT_1,"El tero anida en el suelo. Suele poner tres o cuatro huevos manchados, difíciles de ver entre el pasto.","Teros nest on the ground. They usually lay three or four spotted eggs, hard to see in the grass."
+FACT_2,Los pichones nacen con los ojos abiertos y a las pocas horas ya caminan.,Tero chicks hatch with their eyes open and can walk within hours.
+FACT_3,"El tero grita lejos del nido para despistar. Lo cuenta el Martín Fierro: «En un lao pegan los gritos / y en otro tienen los güevos».","Teros scream away from their nest to mislead intruders. The poem Martín Fierro says it: they cry out in one place and keep their eggs in another."
+FACT_4,"Los huevos del tero son puntiagudos, y eso evita que rueden fuera del nido.","A tero's eggs are pointed, which keeps them from rolling out of the nest."

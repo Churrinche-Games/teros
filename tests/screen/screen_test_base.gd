@@ -37,7 +37,7 @@ func _app(size := Vector2i(720, 1280), build: StringName = &"play") -> App:
 	var app: App = load("res://src/screen/app.tscn").instantiate()
 	app.store_path = PATH
 	app.store_override = build
-	app.win_delay = 0.0
+	app.instant_win = true
 	app.today_source = func() -> int: return _day
 	viewport.add_child(app)
 	return app

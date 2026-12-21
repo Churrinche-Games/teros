@@ -6,13 +6,22 @@ signal tapped(cell: int)
 ## A drag: the cell it started on, then every cell it crosses.
 signal stroke_began(cell: int)
 signal stroke_moved(cell: int)
+## An egg hatched, counting from 0; then, once, all of them have.
+signal chirped(index: int)
+signal hatched
 
 const LINE := Color("#3f3128")
 const CLASH := Color("#c0392b")
 ## Over everything a hint is not about.
 const SHADE := Color("#3f3128", 0.5)
 const TARGET := Color("#b5532a")
-const SHAKE_TIME := 0.45
+## How long the screaming teros stay.
+const SCREAM_TIME := 1.1
+## Hatching: from one egg to the next, a chick coming out, and a look at all of them.
+const HATCH_EVERY := 0.13
+const HATCH_TIME := 0.45
+const HATCH_HOLD := 0.6
+const SHELL := Color("#f1e6d6")
 const NEST: Texture2D = preload("res://src/board/art/nest.svg")
 const FOOTPRINT: Texture2D = preload("res://src/board/art/footprint.svg")
 
@@ -54,7 +63,11 @@ var _pressed_cell := -1
 var _stroking := false
 var _last_point := Vector2.ZERO
 var _last_cell := -1
-var _shake_left := 0.0
+var _screaming := PackedInt32Array()
+var _scream_left := 0.0
+## Seconds into the hatching; -1 before it.
+var _hatch_age := -1.0
+var _hatching := false
 
 
 func _init() -> void:
@@ -81,6 +94,8 @@ func cell_at(local: Vector2) -> int:
 func _gui_input(event: InputEvent) -> void:
 	if locked or board == null:
 		_pressed_cell = -1
+		if event is InputEventMouseButton and event.pressed:
+			finish_hatching()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
@@ -111,16 +126,57 @@ func _drag_to(point: Vector2) -> void:
 	_last_point = point
 
 
-## The clashing nests tremble for a moment.
-func shake() -> void:
-	_shake_left = SHAKE_TIME
+## The teros of these nests jump up, shaking and screaming.
+func scream(cells: PackedInt32Array) -> void:
+	_screaming = cells
+	_scream_left = SCREAM_TIME
 	set_process(true)
 
 
-func _process(delta: float) -> void:
-	_shake_left = maxf(0.0, _shake_left - delta)
-	set_process(_shake_left > 0.0)
+func is_screaming() -> bool:
+	return _scream_left > 0.0
+
+
+## Every nest's chick comes out, one after another.
+func hatch() -> void:
+	_scream_left = 0.0
+	_hatch_age = 0.0
+	_hatching = true
+	set_process(true)
+
+
+func is_hatching() -> bool:
+	return _hatching
+
+
+func finish_hatching() -> void:
+	if _hatching:
+		_hatching = false
+		_hatch_age = hatch_length(nests.size())
+		queue_redraw()
+		hatched.emit()
+
+
+static func hatch_length(count: int) -> float:
+	return (count - 1) * HATCH_EVERY + HATCH_TIME + HATCH_HOLD
+
+
+## Moves the shows on by dt seconds (every frame; tests call it directly).
+func advance(dt: float) -> void:
+	_scream_left = maxf(0.0, _scream_left - dt)
+	if _hatching:
+		var before := ceili(_hatch_age / HATCH_EVERY)
+		_hatch_age += dt
+		for i in range(before, mini(ceili(_hatch_age / HATCH_EVERY), nests.size())):
+			chirped.emit(i)
+		if _hatch_age >= hatch_length(nests.size()):
+			finish_hatching()
 	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	advance(delta)
+	set_process(_hatching or _scream_left > 0.0)
 
 
 func _cell_rect(cell: int) -> Rect2:
@@ -142,14 +198,65 @@ func _draw() -> void:
 			)
 	for cell in nests:
 		var r := _cell_rect(cell)
-		if clashes.has(cell) and _shake_left > 0.0:
-			r.position.x += sin(_shake_left * 60.0) * s * 0.09 * _shake_left / SHAKE_TIME
 		draw_texture_rect(NEST, r.grow(-s * 0.09), false)
 		if clashes.has(cell):
 			draw_arc(r.get_center(), s * 0.44, 0, TAU, 48, CLASH, maxf(3.0, s * 0.08), true)
+	_draw_chicks(s)
 	_draw_hint(s)
+	_draw_scream(s)
 	if cursor >= 0:
 		draw_rect(_cell_rect(cursor).grow(-s * 0.06), LINE, false, maxf(3.0, s * 0.06))
+
+
+func _draw_chicks(s: float) -> void:
+	if _hatch_age < 0.0:
+		return
+	var order := nests.duplicate()
+	order.sort()
+	for i in order.size():
+		var age := clampf((_hatch_age - i * HATCH_EVERY) / HATCH_TIME, 0.0, 1.0)
+		if age <= 0.0:
+			continue
+		var centre := _cell_rect(order[i]).get_center()
+		# Out of the nest with a little overshoot.
+		var grown := 1.0 + 2.2 * pow(age - 1.0, 3) + 1.2 * pow(age - 1.0, 2)
+		var tall := s * 0.92 * grown
+		var foot := centre + Vector2(0, s * 0.4)
+		draw_texture_rect(
+			Birds.texture(&"chick", s < 110.0),
+			Rect2(foot - Vector2(tall / 2.0, tall), Vector2(tall, tall)),
+			false
+		)
+		if age < 1.0:
+			_draw_shell(centre, s, age)
+
+
+## Three bits of shell fly off.
+func _draw_shell(centre: Vector2, s: float, age: float) -> void:
+	for k in 3:
+		var way := Vector2.from_angle(-PI / 2 + (k - 1) * 0.9)
+		var at := centre + way * s * 0.6 * age + Vector2(0, s * 0.45 * age * age)
+		var bit := PackedVector2Array()
+		for corner in 3:
+			bit.append(at + Vector2.from_angle(age * 5.0 + k + corner * TAU / 3.0) * s * 0.08)
+		draw_colored_polygon(bit, SHELL)
+		bit.append(bit[0])
+		draw_polyline(bit, LINE, maxf(1.5, s * 0.02), true)
+
+
+func _draw_scream(s: float) -> void:
+	if _scream_left <= 0.0:
+		return
+	var age := SCREAM_TIME - _scream_left
+	var tall := s * 1.35 * minf(1.0, age / 0.12) * minf(1.0, _scream_left / 0.12)
+	var side := s * board.n
+	for cell in _screaming:
+		var at := _cell_rect(cell).get_center() + Vector2(sin(age * 55.0) * s * 0.05, -s * 0.1)
+		var corner := at - Vector2(tall, tall) / 2.0
+		corner = corner.clamp(Vector2.ZERO, Vector2(side - tall, side - tall))
+		draw_texture_rect(
+			Birds.texture(&"tero-scream", s < 90.0), Rect2(corner, Vector2(tall, tall)), false
+		)
 
 
 func _draw_hint(s: float) -> void:

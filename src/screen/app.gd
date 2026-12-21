@@ -14,13 +14,17 @@ const MAX_COLUMN := 720.0
 const PAD := 20.0
 const MARGIN := 12.0
 const LESSONS := 3
+const FACTS := 4
 
 ## Tests replace these before the app enters the tree.
 var store_path := "user://teros.json"
 var store_override: StringName = &""
 var today_source: Callable = BoardLibrary.today
 var quit_handler: Callable
-var win_delay := 0.7
+## Tests and screenshots skip the hatching.
+var instant_win := false
+
+var sound: KitSound
 
 var _library := BoardLibrary.new()
 var _store: GameStore
@@ -45,6 +49,12 @@ func _ready() -> void:
 	_store = GameStore.new(store_path)
 	_language = KitLanguage.apply(_store.settings().language)
 	_store.first_day(today())
+	sound = KitSound.new()
+	add_child(sound)
+	for effect in effects():
+		sound.add_effect(effect, load("res://src/sound/%s.wav" % effect))
+	sound.set_music(load("res://src/sound/music.wav"))
+	_apply_sound()
 	if _store.next_board() == 0:
 		open_trail(0)
 	else:
@@ -61,6 +71,33 @@ func _notification(what: int) -> void:
 				show_home()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			_on_back()
+
+
+static func effects() -> Array[StringName]:
+	var out: Array[StringName] = [&"mark", &"nest", &"undo", &"hint", &"win"]
+	for i in range(1, 4):
+		out.append(StringName("scream_%d" % i))
+	for i in range(1, 11):
+		out.append(StringName("chirp_%d" % i))
+	return out
+
+
+func _apply_sound() -> void:
+	var s := _store.settings()
+	sound.music_on = s.music and not s.muted
+	sound.effects_on = s.effects and not s.muted
+	if _page:
+		_page.show_muted(s.muted)
+
+
+func toggle_mute() -> void:
+	_store.set_setting("muted", not _store.settings().muted)
+	_apply_sound()
+
+
+func _switch(on: bool, setting: String) -> void:
+	_store.set_setting(setting, on)
+	_apply_sound()
 
 
 func today() -> int:
@@ -164,6 +201,7 @@ func _new_play(
 	play.setup(state, title.call(), lesson)
 	play.changed.connect(_save_board.bind(state, id))
 	play.solved.connect(_on_solved.bind(play, on_win))
+	play.sounded.connect(sound.play)
 	play.restart_pressed.connect(_ask_restart.bind(play))
 	return play
 
@@ -177,7 +215,9 @@ func _show_page(build: Callable) -> void:
 	_page = build.call()
 	_page.back_pressed.connect(_on_back)
 	_page.settings_pressed.connect(show_settings)
+	_page.mute_pressed.connect(toggle_mute)
 	add_child(_page)
+	_apply_sound()
 	_layout()
 
 
@@ -215,15 +255,20 @@ func _ask_restart(play: PlayPage) -> void:
 	ask.add_button(tr("KIT_CANCEL"))
 
 
-## The win is saved at once; its sheet waits a moment so the last nest is seen.
+## The win is saved at once; its sheet waits for the chicks.
 func _on_solved(play: PlayPage, on_win: Callable) -> void:
 	var fill: Callable = on_win.call(not play.state().hints_used)
-	if win_delay > 0.0:
-		await get_tree().create_timer(win_delay).timeout
+	play.celebrated.connect(_show_win.bind(play, fill))
+	play.celebrate(instant_win)
+
+
+func _show_win(play: PlayPage, fill: Callable) -> void:
 	if _page != play:
 		return
+	sound.play(&"win")
 	var win := _open_sheet()
 	win.add_title(tr("WIN_TITLE"))
+	win.add_image(Birds.texture(&"tero-calm", false), 210)
 	fill.call(win)
 	win.closed.connect(_after_win.bind(play))
 
@@ -239,6 +284,7 @@ func _win_trail(flower: bool, index: int) -> Callable:
 	return func(win: KitSheet) -> void:
 		win.add_text(tr("WIN_TRAIL") % (index + 1))
 		_add_flower(win, flower)
+		win.add_text(tr("FACT_%d" % (index % FACTS + 1)))
 		if index + 1 < _library.trail_count():
 			win.add_button(tr("WIN_NEXT"), open_trail.bind(index + 1))
 		else:
@@ -253,6 +299,7 @@ func _win_day(flower: bool, day: int, on_time: bool) -> Callable:
 		_add_flower(win, flower)
 		if on_time:
 			win.add_text(Dates.streak(self, _store.streak(day)))
+		win.add_text(tr("FACT_%d" % (posmod(day, FACTS) + 1)))
 		win.add_button(tr("CALENDAR"), show_calendar.bind(day))
 		win.add_button(tr("WIN_HOME"), show_home)
 
@@ -309,6 +356,8 @@ func _ask_leave() -> void:
 func show_settings() -> void:
 	var s := _open_sheet()
 	s.add_title(tr("SETTINGS_TITLE"))
+	s.add_check(tr("KIT_MUSIC"), _store.settings().music, _switch.bind("music"))
+	s.add_check(tr("KIT_EFFECTS"), _store.settings().effects, _switch.bind("effects"))
 	s.add_text(tr("KIT_LANGUAGE"))
 	var languages: Array[Dictionary] = []
 	for code: String in KitLanguage.SUPPORTED:

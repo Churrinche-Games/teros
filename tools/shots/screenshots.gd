@@ -1,10 +1,20 @@
 extends SceneTree
-## Screenshots of the game in one language, rendered at a device's size whatever this screen is.
+## Store screenshots: the game's scenes at the stores' sizes, in one language.
 ##   $GODOT --path . -s tools/shots/screenshots.gd -- <out_dir> <es|en> [WxH ...]
-## Writes <out_dir>/<W>x<H>-<scene>.png. Needs a window (no --headless).
+## Writes <out_dir>/<store lang>-<W>x<H>-<n>-<scene>.png: the store language is the folder's name
+## (es-419, en-US) and n the scene's place in the store, from 1. With --all, also the scenes that
+## don't go in the stores (for reviews). Each shot is rendered at the device's pixel size whatever
+## this machine's screen is. Needs a window (no --headless).
 
 const BASE := Vector2(720, 1280)
-const SCENES: Array[StringName] = [&"home", &"lesson", &"play", &"hint", &"calendar", &"win"]
+## In the order they go in the stores.
+const SCENES: Array[StringName] = [&"play", &"scream", &"hatch", &"trail", &"calendar"]
+const EXTRA: Array[StringName] = [&"lesson", &"hint", &"win", &"settings"]
+## Phone 9:16 (also Play's tablet slots), a tall phone at Play's 2:1 limit, a 4:3 tablet in
+## portrait (the game is portrait-locked), and a 16:9 desktop window.
+const SIZES: Array[Vector2i] = [
+	Vector2i(1080, 1920), Vector2i(1080, 2160), Vector2i(1536, 2048), Vector2i(1920, 1080)
+]
 const PATH := "user://shots/store.json"
 ## 2026-12-23, a Wednesday.
 const TODAY := -12
@@ -13,20 +23,24 @@ const TODAY := -12
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var sizes: Array[Vector2i] = []
+	var scenes := SCENES.duplicate()
 	for a in args.slice(2):
+		if a == "--all":
+			scenes.append_array(EXTRA)
+			continue
 		sizes.append(Vector2i(int(a.get_slice("x", 0)), int(a.get_slice("x", 1))))
 	if sizes.is_empty():
-		sizes = [Vector2i(1080, 1920)]
+		sizes = SIZES
 	DirAccess.make_dir_recursive_absolute(args[0])
-	_run.call_deferred(args[0], args[1], sizes)
+	_run.call_deferred(args[0], args[1], sizes, scenes)
 
 
-func _run(out: String, language: String, sizes: Array[Vector2i]) -> void:
+func _run(out: String, language: String, sizes: Array[Vector2i], scenes: Array) -> void:
 	for px in sizes:
-		for scene in SCENES:
-			var image := await _shot(px, language, scene)
+		for i in scenes.size():
+			var image := await _shot(px, language, scenes[i])
 			image.convert(Image.FORMAT_RGB8)
-			image.save_png(out.path_join("%dx%d-%s.png" % [px.x, px.y, scene]))
+			image.save_png(out.path_join("%s-%dx%d-%d-%s.png" % [out.get_file(), px.x, px.y, i + 1, scenes[i]]))
 	quit()
 
 
@@ -52,7 +66,7 @@ func _shot(px: Vector2i, language: String, scene: StringName) -> Image:
 	app.store_path = PATH
 	app.store_override = &"play"
 	app.today_source = func() -> int: return TODAY
-	app.win_delay = 0.0
+	app.instant_win = true
 	view.add_child(app)
 	await process_frame
 	_act(app, scene)
@@ -66,9 +80,30 @@ func _shot(px: Vector2i, language: String, scene: StringName) -> Image:
 
 func _act(app: App, scene: StringName) -> void:
 	match scene:
+		&"scream":
+			app.open_trail(63)
+			for i in 9:
+				app.play_page().press_hint()
+				app.play_page().press_hint()
+			var play := app.play_page()
+			var nest := play.state().nests[0]
+			var n := play.state().board.n
+			var near := nest + n + (1 if nest % n < n - 1 else -1)
+			while not play.state().nests.has(near):
+				play.tap(near)
+			play.board_view().set_process(false)
+			play.board_view().advance(0.3)
+		&"hatch":
+			app.instant_win = false
+			app.open_trail(63)
+			_solve(app)
+			app.play_page().board_view().set_process(false)
+			app.play_page().board_view().advance(0.75)
+		&"settings":
+			app.show_settings()
 		&"play", &"hint":
 			app.open_trail(63)
-			for i in 9 if scene == &"play" else 4:
+			for i in 12 if scene == &"play" else 4:
 				app.play_page().press_hint()
 				app.play_page().press_hint()
 			if scene == &"hint":
@@ -77,7 +112,11 @@ func _act(app: App, scene: StringName) -> void:
 			app.show_calendar()
 		&"win":
 			app.open_day(TODAY)
-			var s := app.play_page().state()
-			for r in s.board.n:
-				app.play_page().tap(r * s.board.n + s.board.solution[r])
-				app.play_page().tap(r * s.board.n + s.board.solution[r])
+			_solve(app)
+
+
+func _solve(app: App) -> void:
+	var s := app.play_page().state()
+	for r in s.board.n:
+		app.play_page().tap(r * s.board.n + s.board.solution[r])
+		app.play_page().tap(r * s.board.n + s.board.solution[r])
