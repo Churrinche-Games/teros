@@ -19,6 +19,8 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 
 ```sh
 tools/check.sh   # everything: import, GUT tests, shell tests, lint, format. Must pass before work is done.
+node tools/art/build.mjs   # rebuild the board's art into src/board/art
+$GODOT --headless --path . -s tools/boards/build_boards.gd   # rebuild the shipped boards
 tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
 ```
 
@@ -28,7 +30,13 @@ GUT exits 0 when a test script fails to parse, so use `tools/check.sh`, not bare
 
 ```
 project.godot          portrait 720x1280, mobile renderer; main scene src/main/main.tscn
-src/<feature>/         game code and scenes, one folder per feature
+src/engine/            pure logic: board.gd, solver.gd (one solution?), logic.gd (explained steps: grades
+                       and hints), generator.gd, rng.gd (Mulberry32)
+src/boards/            boards.json (generated, committed; published boards never change) and
+                       board_library.gd (trail, daily boards, day numbers)
+src/board/             board_view.gd (draws a board), grounds.gd (each territory's ground), art/ (generated)
+tools/boards/          build_boards.gd: rebuilds boards.json, the same on every run (about a minute)
+tools/art/             grounds.mjs, marks.mjs, build.mjs (SVGs); board_sheet.gd (review sheet PNG)
 tests/                 GUT tests mirroring src/
 addons/churrinche_kit/ the kit (vendored, see Repo)
 addons/gut/            GUT (vendored with the kit)
