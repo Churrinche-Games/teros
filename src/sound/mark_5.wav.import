@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://ct2emsrv8krui"
-path="res://.godot/imported/mark.wav-8d6bcfb089f1e62948f20430296861e5.sample"
+uid="uid://b20e1uns5wa2r"
+path="res://.godot/imported/mark_5.wav-1453c338217333ca18c344cc241d11cd.sample"
 
 [deps]
 
-source_file="res://src/sound/mark.wav"
-dest_files=["res://.godot/imported/mark.wav-8d6bcfb089f1e62948f20430296861e5.sample"]
+source_file="res://src/sound/mark_5.wav"
+dest_files=["res://.godot/imported/mark_5.wav-1453c338217333ca18c344cc241d11cd.sample"]
 
 [params]
 

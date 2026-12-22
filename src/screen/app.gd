@@ -53,7 +53,7 @@ func _ready() -> void:
 	add_child(sound)
 	for effect in effects():
 		sound.add_effect(effect, load("res://src/sound/%s.wav" % effect))
-	sound.set_music(load("res://src/sound/music.wav"))
+	sound.set_music(load("res://src/sound/milonga.ogg"))
 	_apply_sound()
 	if _store.next_board() == 0:
 		open_trail(0)
@@ -74,7 +74,9 @@ func _notification(what: int) -> void:
 
 
 static func effects() -> Array[StringName]:
-	var out: Array[StringName] = [&"mark", &"nest", &"undo", &"hint", &"win"]
+	var out: Array[StringName] = [&"nest", &"undo", &"hint", &"win"]
+	for i in range(1, PlayPage.STEP_TAKES + 1):
+		out.append(StringName("mark_%d" % i))
 	for i in range(1, 4):
 		out.append(StringName("scream_%d" % i))
 	for i in range(1, 11):

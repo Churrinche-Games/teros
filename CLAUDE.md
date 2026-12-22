@@ -21,7 +21,8 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 tools/check.sh   # everything: import, GUT tests, shell tests, lint, format. Must pass before work is done.
 node tools/art/build.mjs   # rebuild the board's art into src/board/art
 $GODOT --headless --path . -s tools/boards/build_boards.gd   # rebuild the shipped boards
-node tools/sound/build.mjs   # rebuild the sounds into src/sound
+~/src/payada-sound-engine/bin/payada.mjs listen   # hear, balance and approve the sounds (Node 26)
+~/src/payada-sound-engine/bin/payada.mjs build    # rebuild the sounds into src/sound
 tools/store.sh   # store graphics and screenshots into build/store, then checks them (opens a window)
 tools/clip.sh    # the gameplay clip, both languages, into build/store (opens a window; run it after store.sh)
 tools/export.sh web|aab|aab-release   # builds into build/; releases go through the kit's publish tool (release-game skill)
@@ -45,7 +46,8 @@ src/screen/            app.gd (the only one that writes the store: pages, sheets
 src/i18n/strings.csv   the game's text, es and en; KIT_* strings come from the kit
 tools/shots/           screenshots.gd: every screen, any size and language
 src/birds/             birds.gd and art/ (generated): the tero, its chick, the mburucuyá
-src/sound/             effects and music WAVs (generated: tools/sound/build.mjs with the kit's synth)
+sound/                 the sound recipes, volumes and credits, for Payada Sound Engine (`~/src/payada-sound-engine`)
+src/sound/             effects (WAV) and music (OGG), generated from sound/
 src/brand/             icons, feature graphic, the mute button's speakers (generated: tools/art/brand.mjs)
 tools/clip/            the gameplay clip's script (clip_plan.gd, tested) and its runner
 docs/store/, docs/privacy-policy.md, docs/release-checklist.md   listing texts, policy, the release steps

@@ -11,6 +11,22 @@ func _listen(app: App) -> void:
 func test_every_effect_has_a_file() -> void:
 	for effect in App.effects():
 		assert_true(ResourceLoader.exists("res://src/sound/%s.wav" % effect), effect)
+	assert_true(ResourceLoader.exists("res://src/sound/milonga.ogg"))
+
+
+func test_steps_take_turns_so_no_two_in_a_row_sound_the_same() -> void:
+	var app := _app()
+	_listen(app)
+	var page := app.play_page()
+	for cell in 7:
+		page.tap(cell)
+	assert_eq(
+		_played,
+		(
+			[&"mark_1", &"mark_2", &"mark_3", &"mark_4", &"mark_5", &"mark_6", &"mark_1"]
+			as Array[StringName]
+		)
+	)
 
 
 func test_marks_nests_and_the_scream() -> void:
@@ -19,7 +35,7 @@ func test_marks_nests_and_the_scream() -> void:
 	var page := app.play_page()
 	page.tap(0)
 	page.tap(0)
-	assert_eq(_played, [&"mark", &"nest"] as Array[StringName])
+	assert_eq(_played, [&"mark_1", &"nest"] as Array[StringName])
 	page.tap(1)
 	page.tap(1)
 	assert_string_starts_with(_played[-1], "scream_")

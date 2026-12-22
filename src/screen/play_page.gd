@@ -10,6 +10,8 @@ signal celebrated
 signal sounded(effect: StringName)
 signal restart_pressed
 
+## The step in the grass has this many recordings, mark_1 to mark_6, so it never sounds like a machine.
+const STEP_TAKES := 6
 const COUNT_H := 42.0
 const TEXT_H := 156.0
 ## Everything but the board, gaps included.
@@ -22,6 +24,7 @@ var _count: Label
 var _text: Label
 var _undo: Button
 var _hint: Button
+var _steps := 0
 
 
 func setup(state: PlayState, title: String, lesson: String) -> void:
@@ -83,7 +86,7 @@ func tap(cell: int) -> void:
 	if _state.nests.has(cell):
 		_placed(cell)
 	else:
-		sounded.emit(&"mark")
+		_sound_step()
 	_moved()
 
 
@@ -98,6 +101,12 @@ func celebrate(at_once: bool) -> void:
 	_board.hatch()
 	if at_once:
 		_board.finish_hatching()
+
+
+## In turns rather than at random: never the same twice in a row, and the store clip stays the same.
+func _sound_step() -> void:
+	sounded.emit(StringName("mark_%d" % (_steps % STEP_TAKES + 1)))
+	_steps += 1
 
 
 ## A nest that breaks a rule with others makes all their teros scream. A wrong nest that breaks no
@@ -128,7 +137,10 @@ func press_hint() -> void:
 	if _board.hint:
 		var placed := _board.hint.kind == &"place"
 		_state.apply(_board.hint)
-		sounded.emit(&"nest" if placed else &"mark")
+		if placed:
+			sounded.emit(&"nest")
+		else:
+			_sound_step()
 		_moved()
 		return
 	_board.hint = _state.hint()
@@ -189,7 +201,7 @@ func _stroke(cell: int, begins: bool) -> void:
 	else:
 		_state.stroke_to(cell)
 	if _state.ruled_out[cell] != before:
-		sounded.emit(&"mark")
+		_sound_step()
 	_moved()
 
 
