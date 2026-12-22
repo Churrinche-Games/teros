@@ -199,9 +199,24 @@ func _new_tutorial(lesson: Lesson) -> Page:
 	page.instant = instant_win
 	page.setup(lesson)
 	page.sounded.connect(sound.play)
-	page.skipped.connect(_end_tutorial)
+	page.skipped.connect(_ask_skip.bind(page))
 	page.finished.connect(_show_tutorial_done.bind(page))
 	return page
+
+
+## Only the first time: a tutorial opened again is left at once.
+func _ask_skip(page: TutorialPage) -> void:
+	# The finish sheet is on its way.
+	if page.board_view().is_hatching():
+		return
+	if _store.tutorial_done():
+		_end_tutorial()
+		return
+	var ask := _open_sheet()
+	ask.add_title(tr("SKIP_TITLE"))
+	ask.add_text(tr("SKIP_TEXT"))
+	ask.add_button(tr("SKIP"), _end_tutorial)
+	ask.add_button(tr("KIT_CANCEL"))
 
 
 func _end_tutorial() -> void:

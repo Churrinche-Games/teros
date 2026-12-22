@@ -65,3 +65,5 @@ TUTORIAL_FITS,"El territorio marcado está todo en la primera columna, así que 
 TUTORIAL_ONLY,A la primera fila le queda un solo lugar libre: ahí va su nido. Tocalo dos veces.,The first row has only one free place left: its nest goes there. Tap it twice.
 TUTORIAL_DONE,"¡Ya sabés jugar! Cada campo se resuelve así, paso a paso, pensando y sin adivinar.","You know how to play! Every field is solved like this, step by step, by thinking and never by guessing."
 HELP_KEYS,"Teclado: flechas para moverte, espacio para marcar, U para deshacer, H para una pista.","Keyboard: arrows to move, space to mark, U to undo, H for a hint."
+SKIP_TITLE,¿Saltar el tutorial?,Skip the tutorial?
+SKIP_TEXT,"Podés volver a verlo en Ajustes, en «Cómo se juega».","You can see it again in Settings, under “How to play”."

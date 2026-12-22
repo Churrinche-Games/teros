@@ -30,6 +30,9 @@ func test_the_first_launch_opens_the_tutorial() -> void:
 func test_skip_goes_to_the_first_board_and_is_remembered() -> void:
 	var app := _fresh()
 	_press(app, "Skip")
+	assert_not_null(app.tutorial_page(), "it asks first")
+	assert_string_contains(_texts(app.sheet()), "Skip the tutorial?")
+	_press(app.sheet(), "Skip")
 	assert_not_null(app.play_page())
 	assert_true(GameStore.new(PATH).tutorial_done())
 	assert_null(_app().tutorial_page())
@@ -82,3 +85,41 @@ func test_board_nine_has_the_normal_hint() -> void:
 	app.open_trail(8)
 	assert_not_null(_button(app, "Hint"))
 	assert_null(_button(app, "Next step"))
+
+
+func test_cancelling_the_skip_keeps_the_step() -> void:
+	var app := _fresh()
+	app.tutorial_page().press_continue()
+	var step := app.tutorial_page().lesson().step()
+	_press(app, "Skip")
+	_press(app.sheet(), "Cancel")
+	assert_null(app.sheet())
+	assert_eq(app.tutorial_page().lesson().step(), step)
+	assert_false(GameStore.new(PATH).tutorial_done())
+
+
+func test_a_tutorial_seen_before_is_skipped_without_asking() -> void:
+	var app := _app()
+	app.show_tutorial()
+	_press(app, "Skip")
+	assert_not_null(app.play_page())
+
+
+func test_skip_waits_for_the_hatching() -> void:
+	var app := _fresh()
+	app.tutorial_page().instant = false
+	_finish(app.tutorial_page())
+	_press(app, "Skip")
+	assert_null(app.sheet())
+	assert_not_null(app.tutorial_page())
+
+
+func test_continue_is_on_the_right_and_stands_out() -> void:
+	var app := _fresh()
+	var next := _button(app, "Continue")
+	var skip := _button(app, "Skip")
+	assert_gt(next.get_index(), skip.get_index())
+	var fill: StyleBoxFlat = next.get_theme_stylebox("normal")
+	assert_eq(fill.bg_color, App.PALETTE.accent)
+	var quiet: StyleBoxFlat = skip.get_theme_stylebox("normal")
+	assert_ne(quiet.bg_color, App.PALETTE.accent)

@@ -47,12 +47,24 @@ func setup(lesson: Lesson) -> void:
 	text_box.add_child(_text)
 	_add_spacer()
 	var tools := _add_row(BUTTON_H)
-	_continue = _new_button(tr("CONTINUE"), press_continue)
 	var skip := _new_button(tr("SKIP"), skipped.emit)
-	for b: Button in [_continue, skip]:
+	_continue = _new_button(tr("CONTINUE"), press_continue)
+	_make_main(_continue)
+	for b: Button in [skip, _continue]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tools.add_child(b)
 	_refresh()
+
+
+## Fills the button with the accent colour. Disabled, it keeps the plain look.
+static func _make_main(b: Button) -> void:
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = App.PALETTE.accent
+	fill.set_corner_radius_all(16)
+	for style: String in ["normal", "hover"]:
+		b.add_theme_stylebox_override(style, fill)
+	for color: String in ["font_color", "font_hover_color"]:
+		b.add_theme_color_override(color, App.PALETTE.paper)
 
 
 func fit(room: Vector2) -> void:
