@@ -30,14 +30,15 @@ const TUNE_STRING = 6
 
 export default song({
   name: 'milonga',
+  about: 'While playing',
   pulse: 0.19,
   pulses: milonga.pulses,
   bars: 2 * HALF,
   instruments: {
     guitar: { use: 'guitar', level: -3 },
-    accordion: { use: 'accordion', level: -6 },
-    bass: { use: 'bass', level: -3.5 },
-    drum: { use: 'bombo', level: -1.5 },
+    accordion: { use: 'accordion', level: -7.6 },
+    bass: { use: 'bass', level: -5.2 },
+    drum: { use: 'bombo', level: -3.4 },
     rim: { use: 'bombo', level: -1, tune: 0, pan: -0.35, ring: 0.3, bright: [9000, 9000] },
   },
   play({ guitar, accordion, bass, drum, rim, random }) {

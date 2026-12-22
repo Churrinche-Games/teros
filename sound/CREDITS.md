@@ -10,5 +10,5 @@ The music and effects are performed by Payada Sound Engine from these recordings
 - [Frame drum, muted (VCSL)](https://github.com/sgossner/VCSL) by Versilian Studios, CC0 1.0 (public domain)
 - [SFX-Dry Grass, Hay, Movement](https://freesound.org/people/soundandmelodies/sounds/776155/) by soundandmelodies, CC0 1.0 (public domain)
 - [Impact Sounds](https://kenney.nl/assets/impact-sounds) by Kenney, CC0 1.0 (public domain)
-- [Classical guitar, Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html) by University of Iowa Electronic Music Studios (played by Brian Penkrot), used with the author's permission
+- [Spanish classical guitar](https://github.com/freepats/spanish-classical-guitar) by Roberto (zenvoid.org), for FreePats, CC0 1.0 (public domain)
 - [Distant birds (Southern Lapwing) and river](https://freesound.org/people/fran_marenco/sounds/796412/) by fran_marenco, CC0 1.0 (public domain)
