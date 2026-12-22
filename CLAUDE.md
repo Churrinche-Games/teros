@@ -68,7 +68,7 @@ docs/superpowers/      specs/ and plans/
 - Static typing in GDScript everywhere.
 - Art and sound are generated: change the scripts and rebuild, never edit the outputs; the shell tests fail when they disagree.
 - The scream answers only to visible rules, never to the solution; keep it that way.
-- Art follows the kit's engraving style. The adult teros are traced from CC0 photos (reference `~/src/game-kit/tools/art/traced-study.html`); the chick and the flower keep the rounder earlier look, on purpose (design doc, Art).
+- Art is made with the kit's art engine: before making or changing a drawing, read `~/src/game-kit/.claude/skills/game-art/SKILL.md`. The adult teros are traced from CC0 photos (reference `~/src/game-kit/tools/art/traced-study.html`); the chick and the flower keep the rounder earlier look, on purpose (design doc, Art).
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
 - Keystores and passwords never enter the repo.
 - Never add co-author or AI attribution to commits or PRs.
