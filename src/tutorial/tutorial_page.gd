@@ -80,6 +80,10 @@ func board_view() -> BoardView:
 	return _board
 
 
+func text_label() -> Label:
+	return _text
+
+
 func press_continue() -> void:
 	_lesson.next()
 	_refresh()
@@ -91,7 +95,8 @@ func tap(cell: int) -> void:
 	var had_nest := _lesson.state.nests.has(cell)
 	match _lesson.tap(cell):
 		&"ignored":
-			_nudge = true
+			# While reading there is no right cell to point at.
+			_nudge = _lesson.step().kind != &"show"
 		&"clash":
 			_nudge = false
 			var upset := PackedInt32Array([cell])
@@ -136,7 +141,9 @@ func _refresh() -> void:
 	var lit := not (step.cells.is_empty() and step.because.is_empty())
 	_board.hint = step if lit else null
 	_continue.disabled = step.kind != &"show"
-	_text.text = tr("NOT_HERE") if _nudge else tr(step.text_key)
+	_text.text = tr(step.text_key)
+	if _nudge:
+		_text.text += "\n" + tr("NOT_HERE")
 	if step.kind == &"done" and not _board.locked:
 		_board.locked = true
 		_board.hatch()

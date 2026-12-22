@@ -56,6 +56,45 @@ func test_a_tap_outside_the_step_does_nothing() -> void:
 	page.tap((target + 7) % 25)
 	assert_true(page.lesson().state.is_empty())
 	assert_string_contains(_texts(page), "Not here")
+	assert_string_contains(_texts(page), tr(page.lesson().step().text_key), "the step stays")
+	page.tap(target)
+	assert_false(_texts(page).contains("Not here"), "a good tap clears the tip")
+
+
+func test_a_tap_while_reading_gives_no_tip() -> void:
+	var page := _fresh().tutorial_page()
+	page.tap(0)
+	assert_false(_texts(page).contains("Not here"), "no cell is lit yet")
+
+
+func test_every_step_fits_with_the_tip_below() -> void:
+	for language: String in ["es", "en"]:
+		for size in SIZES:
+			GameStore.new(PATH).set_setting("language", language)
+			var app := _app(size)
+			app.show_tutorial()
+			var page := app.tutorial_page()
+			await wait_process_frames(2)
+			var label: Label = page.text_label()
+			for i in 60:
+				var step := page.lesson().step()
+				if step.kind == &"done":
+					break
+				if step.kind != &"show":
+					page.tap(
+						range(25).filter(func(c: int) -> bool: return not step.cells.has(c))[0]
+					)
+				assert_lte(
+					label.get_minimum_size().y,
+					TutorialPage.TEXT_H,
+					"%s %s %s" % [step.text_key, language, size]
+				)
+				if step.kind == &"show":
+					page.press_continue()
+				else:
+					for cell in step.cells:
+						if page.lesson().step() == step:
+							page.tap(cell)
 
 
 func test_how_to_play_opens_it_again_and_back_goes_home() -> void:
