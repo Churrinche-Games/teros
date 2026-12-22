@@ -36,11 +36,10 @@ cerca de otro, los teros gritan. Cuando están todos, nacen los pichones.
 
 - 120 campos, desde 5×5 hasta 10×10, y un nido nuevo cada día.
 - Siempre se resuelve pensando, sin adivinar. Las pistas te explican el porqué.
-- Dibujos propios en estilo grabado. Música y sonidos propios.
+- Dibujos propios en estilo grabado. Música propia, tocada con grabaciones reales.
 - Español e inglés. Sin reloj, sin anuncios, sin cuentas, sin recopilar datos.
 
-Jugalo acá en el navegador, o en Android desde [Google Play](https://play.google.com/store/apps/details?id=com.churrinche.teros).
-Con el dedo o el mouse; con teclado, flechas y espacio.
+Jugalo acá en el navegador, con el dedo o el mouse; con teclado, flechas y espacio.
 
 **Teros**: the field is split into territories, and a tero, a South American lapwing, nests in each
 one. There is one nest in every row, every column and every territory, and nests never touch. Place
@@ -48,19 +47,25 @@ one too close to another and the teros scream. Once they are all in place, the c
 
 - 120 fields, from 5×5 to 10×10, and a new nest every day.
 - Pure logic, never a guess. Hints explain why.
-- Original engraving-style art. Original music and sounds.
+- Original engraving-style art. Original music, played with real recordings.
 - Spanish and English. No clock, no ads, no accounts, no data collection.
 
-Play it here in your browser, or on Android from [Google Play](https://play.google.com/store/apps/details?id=com.churrinche.teros).
-Use a finger or the mouse; on a keyboard, the arrows and space.
+Play it here in your browser, with a finger or the mouse; on a keyboard, the arrows and space.
 
-🐛 **Teros es gratis y lo va a seguir siendo. / Teros is free and will stay free.**
+🐦 **Teros es gratis y lo va a seguir siendo. / Teros is free and will stay free.**
 Si te gusta / If you enjoy it: [Cafecito](https://cafecito.app/churrinche-games) ·
 [GitHub Sponsors](https://github.com/sponsors/Churrinche-Games) · [Ko-fi](https://ko-fi.com/churrinchegames)
 
 Código / Source: [github.com/Churrinche-Games/teros](https://github.com/Churrinche-Games/teros)
 
 ---
+
+## Once it is on Google Play
+
+Add to the description, after "Jugalo acá…" and "Play it here…" (the link is dead until then):
+
+- También en Android, en [Google Play](https://play.google.com/store/apps/details?id=com.churrinche.teros).
+- Also on Android, from [Google Play](https://play.google.com/store/apps/details?id=com.churrinche.teros).
 
 ## Upload
 

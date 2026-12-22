@@ -19,7 +19,7 @@ Teros are South American lapwings, famous for screaming at anyone who comes near
 • Pure logic: every field has a single solution and never needs a guess.
 • Hints that explain why. Solve a field without them and you earn a flower.
 • No clock and no rush.
-• Original engraving-style art. Original music and sounds.
+• Original engraving-style art. Original music, played with real recordings.
 • Spanish and English. Works offline.
 
 No ads, no accounts and no data collection: your game is saved only on your phone.

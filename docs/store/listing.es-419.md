@@ -19,7 +19,7 @@ Si ponés un nido demasiado cerca de otro, los teros gritan. Cuando el último q
 • Siempre se resuelve pensando: cada campo tiene una sola solución y nunca hay que adivinar.
 • Pistas que te explican el porqué. Si resolvés sin pedirlas, te ganás una flor.
 • Sin reloj y sin apuro.
-• Dibujos propios en estilo grabado. Música y sonidos propios.
+• Dibujos propios en estilo grabado. Música propia, tocada con grabaciones reales.
 • Español e inglés. Funciona sin conexión.
 
 Sin anuncios, sin cuentas y sin recopilar datos: tu partida se guarda solo en tu teléfono.
