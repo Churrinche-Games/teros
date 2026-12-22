@@ -1,0 +1,12 @@
+{
+  "milonga": {
+    "parts": {
+      "accordion": {
+        "volume": 0.5
+      },
+      "bass": {
+        "volume": 1
+      }
+    }
+  }
+}
