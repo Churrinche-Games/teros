@@ -39,7 +39,7 @@ export default song({
     accordion: { use: 'accordion', level: -7.6 },
     bass: { use: 'bass', level: -5.2 },
     drum: { use: 'bombo', level: -3.4 },
-    rim: { use: 'bombo', level: -1, tune: 0, pan: -0.35, ring: 0.3, bright: [9000, 9000] },
+    rim: { use: 'bombo', level: -1, pan: -0.35, ring: 0.3, bright: [9000, 9000] },
   },
   play({ guitar, accordion, bass, drum, rim, random }) {
     for (let bar = 0; bar < 2 * HALF; bar++) {
