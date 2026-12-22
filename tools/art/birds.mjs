@@ -1,10 +1,16 @@
 // The tero (calm and screaming), its chick and the mburucuyá, in the Churrinche engraving style: one
-// ink each, on paper. Frame: viewBox "10 20 200 196"; the birds face right, three-quarter view.
-// The tero keeps chibi proportions but has the adult's markings: a chick has no crest and no scream.
+// ink each, on paper. Frame: viewBox "10 20 200 196"; the birds face right.
+// The adults are traced from photos (iNaturalist, both CC0): calm from observation 253854222, scream
+// from 262049715 (mirrored, the bill opened wider, the crest by eye). Points are in the units of the
+// kit's tools/art/trace-grid.mjs. The calm one's feet are by eye: grass hides them.
+// The chick keeps the rounder look the adults had before.
 import { PAPER, clamp, ell } from "../../addons/churrinche_kit/art/engraving.mjs";
+import { frame, tracer } from "./trace.mjs";
 
 const PI = Math.PI;
 export const INKS = { tero: "#3d4f63", chick: "#8a5526", flower: "#5b3f8c" };
+/** A soft spot of light or dark: 1 at its centre, fading out over (rx, ry). */
+const spot = (x, y, cx, cy, rx, ry) => Math.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
 /** Nearly horizontal, gently curved lines: the family for bodies. */
 const BODY = (cx, a = 0.75) => ({ circles: [cx, -160], r0: 170, r1: 390, a0: PI / 2 - a, a1: PI / 2 + a, sp: 2.6 });
 
@@ -63,7 +69,8 @@ function foldedWing(dr, ink) {
   }, BODY(80));
 }
 
-export function calm(dr, ink) {
+/** Round, with its parents' crest and markings (a real chick has no crest: Juan's choice). */
+export function chick(dr, ink) {
   legs(dr, ink);
   body(dr, ink);
   foldedWing(dr, ink);
@@ -74,50 +81,140 @@ export function calm(dr, ink) {
   dr.eye(125, 72, 5, ink);
 }
 
-export function scream(dr, ink) {
-  legs(dr, ink);
-  // The wing thrown up behind: dark flight feathers, the white band, the grey shoulder.
-  const near = "M92,140 C58,136 24,112 14,73 C22,75 28,74 32,70 C35,77 43,77 47,73 C53,80 61,82 67,80 C84,92 104,104 116,120 C112,132 104,140 92,140 Z";
-  body(dr, ink);
-  part(dr, near, ink, (x, y) => {
-    const along = (x - 12) * 0.72 + (y - 72) * 0.7; // from the tip to the shoulder
-    return along < 40 ? 0.92 : along < 52 ? 0 : 0.5;
-  }, BODY(64));
-  head(dr, ink, ["M98,40 C80,27 58,22 30,30 C54,33 70,42 82,56 Z"]);
-  // The bill wide open, dark inside.
-  dr.path("M152,60 L172,64 L163,79 L170,92 L148,96 Z", { fill: ink, stroke: ink, "stroke-width": 1.4 * dr.L.ln, "stroke-linejoin": "round" });
-  dr.path("M152,56 L190,54 L156,73 Z", { fill: PAPER, stroke: ink, "stroke-width": 1.7 * dr.L.ln, "stroke-linejoin": "round" });
-  dr.path("M155,84 L182,103 L146,99 Z", { fill: PAPER, stroke: ink, "stroke-width": 1.7 * dr.L.ln, "stroke-linejoin": "round" });
-  dr.eye(125, 70, 5.8, ink);
-  // The cry.
-  dr.line("M194,66 L206,62 M193,79 L206,80 M191,92 L203,98", ink, 2.6);
+const CALM = {
+  body: [
+    [318, 64], [336, 51], [360, 47], [384, 50], [398, 62], [404, 80], [401, 98], [391, 109],
+    [385, 126], [382, 150], [376, 180], [368, 206], [356, 235], [341, 258], [325, 275], [305, 290],
+    [282, 303], [262, 310], [235, 309], [205, 311], [180, 314], [150, 319], [102, 332], [64, 312],
+    [100, 276], [150, 245], [200, 202], [250, 165], [298, 130], [308, 112], [314, 88],
+  ],
+  wing: [
+    [318, 170], [286, 165], [250, 172], [200, 205], [150, 247], [100, 278], [62, 313], [100, 331],
+    [150, 319], [192, 309], [230, 301], [250, 286], [270, 258], [292, 236], [316, 219], [324, 194],
+  ],
+  tail: [
+    [64, 311], [38, 330], [42, 345], [62, 343], [70, 353, "c"], [101, 337], [103, 327], [84, 321],
+  ],
+  chest: [
+    [318, 170], [332, 173], [343, 164], [356, 173], [371, 181], [377, 160], [378, 138], [375, 122],
+    [380, 112], [391, 109], [385, 126], [382, 150], [376, 180], [368, 206], [356, 235], [341, 258],
+    [325, 275], [322, 255], [320, 232], [320, 212],
+  ],
+  mask: [
+    [384, 50], [398, 62], [404, 80], [401, 98], [391, 109], [380, 113], [391, 96], [393, 78],
+    [388, 62],
+  ],
+  bill: [
+    [400, 80], [419, 90], [440, 109, "c"], [425, 107], [402, 100],
+  ],
+  billTip: [
+    [417, 93], [440, 109, "c"], [425, 107], [414, 103],
+  ],
+  crest: [
+    [330, 56], [300, 58], [270, 58], [240, 46, "c"], [268, 66], [300, 67], [326, 68],
+  ],
+};
+
+export function calm(dr, ink) {
+  const S = CALM, t = tracer(dr, ink, frame({ scale: 0.455, x: -3, y: -11 }));
+  const along = t.lines(120, -420, 420, 960, 0.5, PI / 2 + 0.5, 2.5);
+  const feathers = t.lines(-40, -420, 520, 940, 0.5, PI / 2 + 0.3, 2.4);
+  for (const [hip, knee, shin, foot] of [
+    [[274, 306], [270, 352], [288, 400], [300, 434]],
+    [[260, 306], [250, 350], [258, 400], [262, 440]],
+  ]) {
+    t.stroke([hip, knee], 4.2);
+    t.stroke([knee, shin, foot], 2.9);
+    for (const [dx, dy] of [[40, 4], [34, 15], [14, 18], [-10, 3]])
+      t.stroke([foot, [foot[0] + dx * 0.5, foot[1] + dy * 0.35], [foot[0] + dx, foot[1] + dy]], 2);
+  }
+  t.solid(S.crest);
+  t.part(S.tail, () => 0.95, along, 1.6);
+  t.part(S.body, (x, y) => {
+    if (y < 150 && x > 300) { // grey head, white beside the black face
+      const tone = 0.36 + 0.25 * clamp((330 - x) / 25) + 0.3 * spot(x, y, 350, 50, 40, 9);
+      return tone - 0.6 * spot(x, y, 383, 90, 14, 20);
+    }
+    if (y < 175) return 0.42 + 0.15 * clamp((300 - x) / 60);
+    return 0.42 * clamp((y - (300 - (x - 260) * 0.6) + 16) / 26); // white belly
+  }, along);
+  t.part(S.chest, () => 0.95, along, 1.2);
+  t.part(S.mask, () => 0.95, along, 1.2);
+  t.part(S.wing, (x, y) => {
+    const low = y - (300 - (x - 180) * 0.35); // darker towards the flight feathers
+    const tone = 0.58 - 0.28 * spot(x, y, 215, 215, 70, 14) + 0.26 * spot(x, y, 285, 200, 26, 34);
+    return clamp(tone + 0.3 * clamp((low + 22) / 26), 0.1, 0.95);
+  }, feathers, 1.7);
+  if (!dr.L.simple) {
+    t.light([[96, 298], [160, 282], [232, 262]], 1.4);
+    t.light([[112, 312], [170, 298], [236, 284]], 1.4);
+    t.light([[120, 280], [180, 252], [240, 232]], 1.4);
+  }
+  t.part(S.bill, () => 0.12, along, 1.6);
+  t.solid(S.billTip);
+  t.eye(369, 71, 3.5, 4.7);
 }
 
-export function chick(dr, ink) {
-  const downy = (cx, cy, rx, ry, k) => loop(120, (t) => {
-    const a = t * 2 * PI, r = 1 + 0.035 * Math.abs(Math.sin(a * k));
-    return [cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r];
-  });
-  dr.line("M92,182 L90,207 M90,207 L79,210 M90,207 L101,210 M116,182 L118,207 M118,207 L107,210 M118,207 L129,210", ink, 2.6);
-  const trunk = downy(100, 146, 50, 42, 13);
-  part(dr, trunk, ink, (x, y) => {
-    if (y < 124 && x > 76) return 0; // the white collar
-    const f = clamp(ell(x, y, 104, 146, 50, 42));
-    const back = 0.45 * clamp((100 - 0.4 * (y - 146) - x) / 30);
-    return 0.06 + back + 0.4 * f ** 4;
-  }, BODY(100));
-  dr.line("M58,140 C64,158 82,166 100,160", ink, 1.8); // stub of a wing
-  const head = downy(110, 82, 48, 45, 14);
-  part(dr, head, ink, (x, y) => {
-    if (Math.hypot(x - 128, y - 82) < 14) return 0;
-    const cap = y < 62 + 0.25 * (110 - x);
-    return (cap ? 0.42 : 0.06) + 0.35 * clamp(ell(x, y, 110, 82, 48, 45)) ** 4;
-  }, BODY(110));
-  // Speckles on the cap and the back.
-  for (const [x, y, r] of [[92, 52, 4], [108, 46, 4.4], [124, 52, 3.6], [80, 68, 4], [98, 64, 3.4], [66, 130, 4], [80, 140, 3.6], [62, 148, 3.4]])
-    dr.ellipse(x, y, r, r * 0.75, { fill: ink });
-  dr.path("M154,78 L176,86 L153,93 Z", { fill: ink, stroke: ink, "stroke-width": 1.2 * dr.L.ln, "stroke-linejoin": "round" });
-  dr.eye(128, 82, 6, ink);
+const SCREAM = {
+  body: [
+    [114, 58], [121, 41], [140, 32], [165, 30], [195, 34], [215, 46], [226, 65], [231, 95],
+    [235, 130], [243, 165], [258, 196], [280, 222], [310, 240], [340, 265], [365, 300], [383, 345],
+    [390, 385], [372, 408], [330, 418], [270, 422], [210, 418], [165, 405], [136, 368], [128, 332],
+    [132, 290], [136, 255], [145, 222], [147, 195], [150, 168], [147, 142], [135, 126], [120, 112],
+    [116, 85],
+  ],
+  wing: [
+    [256, 196], [280, 222], [310, 240], [340, 265], [365, 300], [383, 345], [390, 385], [372, 406],
+    [364, 376], [350, 345], [325, 325], [304, 306], [300, 270], [285, 239],
+  ],
+  chest: [
+    [145, 222], [160, 232], [180, 224], [205, 231], [225, 221], [245, 198], [258, 214], [285, 240],
+    [300, 270], [301, 310], [292, 345], [270, 375], [240, 392], [205, 398], [170, 385], [146, 360],
+    [131, 328], [132, 288], [136, 255],
+  ],
+  mask: [
+    [116, 54], [126, 45], [155, 43], [159, 60], [153, 80], [152, 98], [155, 115], [166, 133],
+    [176, 153], [171, 167], [156, 152], [147, 141], [135, 126], [120, 112], [116, 85],
+  ],
+  billUp: [
+    [153, 98], [142, 81], [128, 75], [105, 80], [84, 90], [68, 103, "c"], [96, 102], [125, 100],
+  ],
+  billLow: [
+    [151, 106], [132, 116], [112, 130], [92, 152, "c"], [116, 142], [138, 130], [152, 118],
+  ],
+  gape: [
+    [153, 97], [125, 99], [98, 103], [112, 128], [132, 117], [151, 110],
+  ],
+  crest: [
+    [214, 45], [244, 50], [290, 38, "c"], [254, 63], [228, 70],
+  ],
+  crestLow: [
+    [224, 60], [250, 68], [282, 72, "c"], [252, 78], [230, 78],
+  ],
+};
+
+/** From the chest up, as if on its nest: a whole tero is so tall that its cry doesn't read on a cell. */
+export function scream(dr, ink) {
+  const S = SCREAM, t = tracer(dr, ink, frame({ scale: 0.47, x: 452, y: -24, mirror: true }));
+  const across = t.lines(230, -500, 520, 1120, PI / 2 - 0.55, PI / 2 + 0.55, 2.5);
+  const feathers = t.lines(560, -420, 560, 1100, PI / 2 - 0.8, PI / 2 + 0.2, 2.5);
+  t.solid(S.crestLow);
+  t.solid(S.crest);
+  t.part(S.body, (x, y) => {
+    if (y < 235) { // pale head and neck, shaded at the nape and the crown
+      const nape = 0.42 * clamp((x - 196) / 36) + 0.3 * clamp((y - 190) / 30) * clamp((x - 215) / 20);
+      return 0.1 + nape + 0.4 * spot(x, y, 170, 32, 46, 9);
+    }
+    return 0.5 * clamp((y - 392) / 60) * clamp((330 - Math.abs(x - 250)) / 200); // white belly
+  }, across, 2.2);
+  t.part(S.chest, (x, y) => 0.95 - 0.3 * spot(x, y, 185, 285, 16, 60), across, 1.2);
+  t.part(S.wing, (x, y) => 0.55 + 0.25 * spot(x, y, 310, 270, 30, 40) - 0.25 * spot(x, y, 372, 350, 14, 60), feathers, 1.6);
+  t.part(S.mask, () => 0.95, across, 1.1);
+  t.solid(S.gape);
+  t.part(S.billUp, () => 0.08, across, 1.5);
+  t.part(S.billLow, () => 0.08, across, 1.5);
+  t.eye(181, 67, 4.2, 5.4);
+  for (const cry of [[[52, 84], [28, 72]], [[54, 116], [26, 118]], [[74, 150], [52, 168]]]) t.stroke(cry, 2.4);
 }
 
 /** The mburucuyá, from the kit's art study: ten petals, the crown of filaments and the heart. */

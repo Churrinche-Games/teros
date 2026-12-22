@@ -52,7 +52,7 @@ src/brand/             icons, feature graphic, the mute button's speakers (gener
 tools/clip/            the gameplay clip's script (clip_plan.gd, tested) and its runner
 docs/store/, docs/privacy-policy.md, docs/release-checklist.md   listing texts, policy, the release steps
 tools/boards/          build_boards.gd: rebuilds boards.json, the same on every run (about a minute)
-tools/art/             grounds.mjs, marks.mjs, birds.mjs, build.mjs (SVGs), brand.mjs, render_store.gd; board_sheet.gd (review sheet PNG)
+tools/art/             grounds.mjs, marks.mjs, birds.mjs, trace.mjs (outlines from photo points), build.mjs (SVGs), brand.mjs, render_store.gd; board_sheet.gd (review sheet PNG)
 tests/                 GUT tests mirroring src/
 addons/churrinche_kit/ the kit (vendored, see Repo)
 addons/gut/            GUT (vendored with the kit)
@@ -68,7 +68,7 @@ docs/superpowers/      specs/ and plans/
 - Static typing in GDScript everywhere.
 - Art and sound are generated: change the scripts and rebuild, never edit the outputs; the shell tests fail when they disagree.
 - The scream answers only to visible rules, never to the solution; keep it that way.
-- Art follows the kit's engraving style (design doc, Art direction; reference `~/src/game-kit/tools/art/engraving-study.html`).
+- Art follows the kit's engraving style. The adult teros are traced from CC0 photos (reference `~/src/game-kit/tools/art/traced-study.html`); the chick and the flower keep the rounder earlier look, on purpose (design doc, Art).
 - Pin new dependencies to existing major versions; don't add a dependency when a few lines will do.
 - Keystores and passwords never enter the repo.
 - Never add co-author or AI attribution to commits or PRs.

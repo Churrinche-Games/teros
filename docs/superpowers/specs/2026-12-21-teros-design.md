@@ -156,7 +156,7 @@ Portrait 720×1280 canvas, stretch `canvas_items`, aspect `expand`, inside the s
 
 The locked engraving style, all made in code.
 
-- **The tero:** crest, black chest, red-tipped bill, long legs. The portfolio draws young animals, but a tero chick has no crest and doesn't scream, so the tero keeps chibi proportions with adult markings *(my call, for the art checkpoint)*. Poses: calm, screaming. The **chick** is a second character: just hatched and walking.
+- **The tero:** a real adult traced from CC0 photos: thin crest, black face and chest, long legs. Poses: calm (home, win sheet, icon) and screaming, which is drawn from the chest up so the cry reads on a cell. The **chick** keeps the rounder chibi look, in brown and with its parents' crest (real chicks have none): just hatched and walking.
 - **The nest:** a shallow scrape with mottled eggs; it must read at 34 dp.
 - **Territories:** ten engraved grounds (grass, reeds, ploughed earth, water, clover, dry straw, sand, stones, sunflowers, mud), each with a soft paper-like tone. A thick outline between territories is the main signal, the pattern second, the tone third. Boards assign grounds so that neighbours contrast.
 - Soft tones sit in the board cells, not in the drawings, as Bichoku's shaded cells do, so the one-ink rule holds.
@@ -201,6 +201,7 @@ Ends at a **release candidate**, as with Comealfajores: the game complete, check
 - **2026-12-21 Nest approved** (Juan): art checkpoint 1 is done.
 - **2026-12-21 Art checkpoint 2 skipped:** Juan asked for the drawings and everything else before checking, so he reviews the birds on the finished release candidate.
 - **2026-12-21 Seen while building** (my calls): a solved board is marked with its chick on the trail and in the calendar; the mute and settings buttons are icons on every page, so long dates fit; the calendar is a page of its own.
+- **2026-12-22 New birds** (Juan): the adults are traced from photos; the chick is the earlier calm adult in brown, crest kept. He preferred it to a chick traced from a photo.
 
 ## Tutorial and automatic footprints (2026-12-22)
 

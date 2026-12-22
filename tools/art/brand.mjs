@@ -17,7 +17,7 @@ import { calm, INKS } from "./birds.mjs";
 
 const LINE = "#4a3b2e"; // the screen's line colour (src/screen/app.gd)
 // Detail for a big drawing seen small: bold outlines, lines close enough to read as a tone.
-const ICON = { ...SIMPLE, ow: 2, sp: 1.15, ey: 1.25, ln: 1.5 };
+const ICON = { ...SIMPLE, ow: 1.3, sp: 0.85, ln: 1 };
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "../../src/brand");
 mkdirSync(out, { recursive: true });
@@ -32,18 +32,18 @@ function placed(fn, level, x, y, k, deg = 0) {
   fn(dr);
   return `<g transform="translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(deg)}) scale(${fmt(k)})">\n${dr.items.join("\n")}\n</g>`;
 }
-/** The tero in a box of side s at (x, y); its body runs out of the box. */
+/** The tero's head and chest in a box of side s at (x, y); its body runs out of the box. */
 function tero(x, y, s) {
   const u = s / 512;
-  return placed((dr) => calm(dr, INKS.tero), ICON, x - 72 * u, y - 24 * u, 3.0 * u);
+  return placed((dr) => calm(dr, INKS.tero), ICON, x - 498 * u, y - 62 * u, 4.8 * u);
 }
 
 writeFileSync(join(out, "icon.svg"), svg(512, 512, [paper, tero(0, 0, 512)].join("\n")));
 // Adaptive icon (432 = 108 dp): the launcher masks to at most the central 66 dp (264 px).
-writeFileSync(join(out, "icon-foreground.svg"), svg(432, 432, tero(37, 76, 310)));
+writeFileSync(join(out, "icon-foreground.svg"), svg(432, 432, tero(82, 112, 258)));
 writeFileSync(join(out, "icon-background.svg"), svg(432, 432, paper));
 // Android 13 themed icon: only the shape counts (the launcher tints it).
-const mono = tero(37, 76, 310).replaceAll(`"${PAPER}"`, '"none"').replaceAll(`"${INKS.tero}"`, `"${LINE}"`);
+const mono = tero(82, 112, 258).replaceAll(`"${PAPER}"`, '"none"').replaceAll(`"${INKS.tero}"`, `"${LINE}"`);
 writeFileSync(join(out, "icon-monochrome.svg"), svg(432, 432, mono));
 // Feature graphic: plain paper; tools/art/render_store.gd adds the name and the game's own views.
 writeFileSync(join(out, "feature.svg"), svg(1024, 500, paper));
