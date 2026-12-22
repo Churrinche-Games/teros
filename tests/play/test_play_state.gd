@@ -151,9 +151,33 @@ func test_nonsense_opens_an_empty_board() -> void:
 
 
 func _nest(cell: int) -> void:
-	_s.tap(cell)
-	_s.tap(cell)
+	while not _s.nests.has(cell):
+		_s.tap(cell)
 
 
 func _marks() -> Array:
 	return range(25).filter(func(c: int) -> bool: return _s.ruled_out[c] == 1)
+
+
+func test_a_nest_rules_out_what_it_sees() -> void:
+	_nest(0)
+	var seen := _s.seen()
+	for cell in [1, 2, 3, 4, 5, 10, 15, 20, 6]:
+		assert_eq(seen[cell], 1, "cell %d" % cell)
+	for cell in [0, 7, 12, 24]:
+		assert_eq(seen[cell], 0, "cell %d" % cell)
+	assert_eq(_s.ruled_out.count(1), 0, "nothing is stored")
+
+
+func test_a_tap_on_a_seen_cell_places_a_nest_at_once() -> void:
+	_nest(0)
+	_s.tap(1)
+	assert_true(_s.nests.has(1))
+	_s.tap(1)
+	assert_false(_s.nests.has(1))
+	assert_eq(_s.ruled_out[1], 0)
+
+
+func test_a_free_hint_keeps_the_flower() -> void:
+	assert_not_null(_s.hint(false))
+	assert_false(_s.hints_used)

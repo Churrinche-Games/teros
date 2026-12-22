@@ -105,3 +105,10 @@ func test_nonsense_never_crashes() -> void:
 	assert_eq(store.first_day(4), 4)
 	store.solve_trail(0, true)
 	assert_eq(store.next_board(), 1)
+
+
+func test_the_tutorial_is_remembered() -> void:
+	var store := GameStore.new(PATH)
+	assert_false(store.tutorial_done())
+	store.set_tutorial_done(true)
+	assert_true(GameStore.new(PATH).tutorial_done())

@@ -37,7 +37,6 @@ func test_marks_nests_and_the_scream() -> void:
 	page.tap(0)
 	assert_eq(_played, [&"mark_1", &"nest"] as Array[StringName])
 	page.tap(1)
-	page.tap(1)
 	assert_string_starts_with(_played[-1], "scream_")
 	assert_true(page.board_view().is_screaming())
 

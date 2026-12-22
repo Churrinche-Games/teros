@@ -12,7 +12,7 @@ func test_back_puts_a_hint_away_then_goes_home_then_asks() -> void:
 	var app := _app()
 	app.quit_handler = func() -> void: _left = true
 	app.open_trail(1)
-	_press(app, "Hint")
+	_press(app, "Next step")
 	_back(app)
 	assert_null(app.play_page().board_view().hint)
 	_back(app)

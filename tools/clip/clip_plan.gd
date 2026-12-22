@@ -14,9 +14,19 @@ const ROW_EVERY := 1.8
 const STEP := 0.07
 const LENGTH := 16.5
 const CAPTIONS: Array[Dictionary] = [
-	{"from": 0.0, "to": 3.0, "es": "¡Muy cerca! Los teros gritan", "en": "Too close! The teros scream"},
+	{
+		"from": 0.0,
+		"to": 3.0,
+		"es": "¡Muy cerca! Los teros gritan",
+		"en": "Too close! The teros scream"
+	},
 	{"from": 3.2, "to": 7.4, "es": "Un nido por territorio", "en": "One nest per territory"},
-	{"from": 7.6, "to": 11.6, "es": "Uno por fila y por columna", "en": "One per row and per column"},
+	{
+		"from": 7.6,
+		"to": 11.6,
+		"es": "Uno por fila y por columna",
+		"en": "One per row and per column"
+	},
 	{"from": 11.8, "to": 13.2, "es": "¡Nacen los pichones!", "en": "And the chicks hatch!"},
 ]
 
@@ -49,8 +59,8 @@ static func moves() -> Array[Dictionary]:
 	var b := board()
 	var wrong := wrong_cell()
 	var out: Array[Dictionary] = [
+		# The last nest already rules it out, so one tap places the nest.
 		{"at": WRONG_AT, "kind": &"tap", "cell": wrong},
-		{"at": WRONG_AT + 0.25, "kind": &"tap", "cell": wrong},
 		{"at": UNDO_AT, "kind": &"tap", "cell": wrong},
 	]
 	for row in range(START_ROWS, b.n):

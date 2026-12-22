@@ -13,7 +13,8 @@ const SLUG := "teros"
 const MAX_COLUMN := 720.0
 const PAD := 20.0
 const MARGIN := 12.0
-const LESSONS := 3
+## The first boards' hints are free next steps.
+const FREE_HINTS := 8
 const FACTS := 4
 
 ## Tests replace these before the app enters the tree.
@@ -55,7 +56,9 @@ func _ready() -> void:
 		sound.add_effect(effect, load("res://src/sound/%s.wav" % effect))
 	sound.set_music(load("res://src/sound/milonga.ogg"))
 	_apply_sound()
-	if _store.next_board() == 0:
+	if not _store.tutorial_done():
+		show_tutorial()
+	elif _store.next_board() == 0:
 		open_trail(0)
 	else:
 		show_home()
@@ -114,6 +117,10 @@ func play_page() -> PlayPage:
 	return _page as PlayPage
 
 
+func tutorial_page() -> TutorialPage:
+	return _page as TutorialPage
+
+
 func calendar_page() -> CalendarPage:
 	return _page as CalendarPage
 
@@ -146,12 +153,11 @@ func open_trail(index: int) -> void:
 	if index < 0 or index >= _library.trail_count() or index > _store.next_board():
 		return
 	_leave_board = show_home
-	var lesson := "LESSON_%d" % (index + 1) if index < LESSONS else ""
 	_open_board(
 		_library.trail(index),
 		trail_id(index),
 		func() -> String: return tr("NEST_NUMBER") % (index + 1),
-		lesson,
+		index < FREE_HINTS,
 		_win_trail.bind(index)
 	)
 
@@ -169,15 +175,55 @@ func open_day(day: int) -> void:
 		_library.daily(day),
 		day_id(day),
 		func() -> String: return Dates.short(self, day),
-		"",
+		false,
 		_win_day.bind(day, day == now)
 	)
 
 
-func _open_board(b: Board, id: String, title: Callable, lesson: String, on_win: Callable) -> void:
+func _open_board(b: Board, id: String, title: Callable, free_hints: bool, on_win: Callable) -> void:
 	_show_page(
-		_new_play.bind(PlayState.from_dict(b, _store.progress(id)), id, title, lesson, on_win)
+		_new_play.bind(PlayState.from_dict(b, _store.progress(id)), id, title, free_hints, on_win)
 	)
+
+
+## The tutorial, from the start each time. Back leaves it for home; Skip and the end go on to the
+## trail.
+func show_tutorial() -> void:
+	_leave_board = show_home
+	var lesson := Lesson.tutorial()
+	_show_page(func() -> Page: return _new_tutorial(lesson))
+
+
+func _new_tutorial(lesson: Lesson) -> Page:
+	var page := TutorialPage.new()
+	page.instant = instant_win
+	page.setup(lesson)
+	page.sounded.connect(sound.play)
+	page.skipped.connect(_end_tutorial)
+	page.finished.connect(_show_tutorial_done.bind(page))
+	return page
+
+
+func _end_tutorial() -> void:
+	_store.set_tutorial_done(true)
+	open_trail(_store.next_board() if _store.next_board() < _library.trail_count() else 0)
+
+
+func _show_tutorial_done(page: TutorialPage) -> void:
+	if _page != page:
+		return
+	_store.set_tutorial_done(true)
+	sound.play(&"win")
+	var done := _open_sheet()
+	done.add_title(tr("WIN_TITLE"))
+	done.add_image(Birds.texture(&"tero-calm", false), 210)
+	done.add_text(tr("TUTORIAL_DONE"))
+	if not DisplayServer.is_touchscreen_available():
+		done.add_text(tr("HELP_KEYS"))
+	var next := _store.next_board()
+	if next < _library.trail_count():
+		done.add_button(tr("NEXT_NEST") % (next + 1), open_trail.bind(next))
+	done.add_button(tr("WIN_HOME"), show_home)
 
 
 func _new_home() -> Page:
@@ -197,10 +243,10 @@ func _new_calendar(day: int) -> Page:
 
 
 func _new_play(
-	state: PlayState, id: String, title: Callable, lesson: String, on_win: Callable
+	state: PlayState, id: String, title: Callable, free_hints: bool, on_win: Callable
 ) -> Page:
 	var play := PlayPage.new()
-	play.setup(state, title.call(), lesson)
+	play.setup(state, title.call(), free_hints)
 	play.changed.connect(_save_board.bind(state, id))
 	play.solved.connect(_on_solved.bind(play, on_win))
 	play.sounded.connect(sound.play)
@@ -341,7 +387,7 @@ func _on_back() -> void:
 	elif play_page():
 		if not play_page().close_hint():
 			_leave_board.call()
-	elif calendar_page():
+	elif calendar_page() or tutorial_page():
 		show_home()
 	else:
 		_ask_leave()
@@ -359,6 +405,8 @@ func show_settings() -> void:
 	# The win sheet is on its way.
 	if play_page() and play_page().board_view().is_hatching():
 		return
+	if tutorial_page() and tutorial_page().board_view().is_hatching():
+		return
 	var s := _open_sheet()
 	s.add_title(tr("SETTINGS_TITLE"))
 	s.add_check(tr("KIT_MUSIC"), _store.settings().music, _switch.bind("music"))
@@ -368,7 +416,7 @@ func show_settings() -> void:
 	for code: String in KitLanguage.SUPPORTED:
 		languages.append({"text": KitLanguage.display_name(code), "value": code})
 	s.add_choice(languages, _language, _pick_language)
-	s.add_button(tr("HOW_TO_PLAY"), _show_help)
+	s.add_button(tr("HOW_TO_PLAY"), show_tutorial)
 	var info := KitGameInfo.from_file()
 	var build := store_override if store_override else KitGameInfo.store()
 	s.add_button(tr("KIT_ABOUT"), _show_about.bind(info))
@@ -391,16 +439,6 @@ func change_language(code: String) -> void:
 	_store.set_setting("language", code)
 	_language = KitLanguage.apply(code)
 	_show_page(_build_page)
-
-
-func _show_help() -> void:
-	var help := _open_sheet()
-	help.add_title(tr("HOW_TO_PLAY"))
-	for i in range(1, 5):
-		help.add_text(tr("HELP_%d" % i))
-	if not DisplayServer.is_touchscreen_available():
-		help.add_text(tr("HELP_KEYS"))
-	help.add_button(tr("KIT_CLOSE"))
 
 
 func _show_about(info: KitGameInfo) -> void:

@@ -1,11 +1,10 @@
 extends "res://tests/screen/screen_test_base.gd"
 
 
-func test_first_launch_opens_the_first_board_with_its_lesson() -> void:
+func test_after_the_tutorial_the_app_opens_the_first_board() -> void:
 	var app := _app()
 	assert_not_null(app.play_page())
 	assert_eq(app.play_page().state().board.text(), BoardLibrary.new().trail(0).text())
-	assert_string_contains(_texts(app), "one nest in every row")
 
 
 func test_later_launches_open_home() -> void:
@@ -22,7 +21,7 @@ func test_solving_opens_the_next_board() -> void:
 	assert_string_contains(_texts(app), "earned a flower")
 	_press(app.sheet(), "Next nest")
 	assert_null(app.sheet())
-	assert_string_contains(_texts(app), "Nests never touch")
+	assert_string_contains(_texts(app), "Nest 2")
 	assert_true(GameStore.new(PATH).trail_flower(0))
 
 
@@ -69,7 +68,7 @@ func test_language_change_keeps_the_board() -> void:
 	app.play_page().tap(3)
 	app.change_language("es")
 	assert_eq(app.play_page().state().ruled_out[3], 1)
-	assert_string_contains(_texts(app.play_page()), "Hay un solo nido")
+	assert_string_contains(_texts(app.play_page()), "Próximo paso")
 
 
 func test_every_text_exists_in_both_languages() -> void:

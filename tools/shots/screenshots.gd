@@ -9,7 +9,7 @@ extends SceneTree
 const BASE := Vector2(720, 1280)
 ## In the order they go in the stores.
 const SCENES: Array[StringName] = [&"play", &"scream", &"hatch", &"trail", &"calendar"]
-const EXTRA: Array[StringName] = [&"lesson", &"hint", &"win", &"settings"]
+const EXTRA: Array[StringName] = [&"tutorial", &"hint", &"win", &"settings"]
 ## Phone 9:16 (also Play's tablet slots), a tall phone at Play's 2:1 limit, a 4:3 tablet in
 ## portrait (the game is portrait-locked), and a 16:9 desktop window.
 const SIZES: Array[Vector2i] = [
@@ -40,7 +40,9 @@ func _run(out: String, language: String, sizes: Array[Vector2i], scenes: Array) 
 		for i in scenes.size():
 			var image := await _shot(px, language, scenes[i])
 			image.convert(Image.FORMAT_RGB8)
-			image.save_png(out.path_join("%s-%dx%d-%d-%s.png" % [out.get_file(), px.x, px.y, i + 1, scenes[i]]))
+			image.save_png(
+				out.path_join("%s-%dx%d-%d-%s.png" % [out.get_file(), px.x, px.y, i + 1, scenes[i]])
+			)
 	quit()
 
 
@@ -49,7 +51,8 @@ func _shot(px: Vector2i, language: String, scene: StringName) -> Image:
 	var store := GameStore.new(PATH)
 	store.set_setting("language", language)
 	store.first_day(TODAY - 40)
-	if scene != &"lesson":
+	store.set_tutorial_done(scene != &"tutorial")
+	if scene != &"tutorial":
 		for i in 63:
 			store.solve_trail(i, i % 3 != 1)
 		for day in range(TODAY - 30, TODAY):
@@ -101,6 +104,13 @@ func _act(app: App, scene: StringName) -> void:
 			app.play_page().board_view().advance(0.75)
 		&"settings":
 			app.show_settings()
+		&"tutorial":
+			# The first nest is in, and what it rules out is lit.
+			var page := app.tutorial_page()
+			page.press_continue()
+			page.press_continue()
+			page.tap(page.lesson().step().cells[0])
+			page.tap(page.lesson().step().cells[0])
 		&"play", &"hint":
 			app.open_trail(63)
 			for i in 12 if scene == &"play" else 4:

@@ -10,7 +10,9 @@ const FLOWER := 2
 ## A daily board solved on its own day.
 const ON_TIME := 4
 const NEVER := 1 << 30
-const DEFAULT_SETTINGS := {"language": "", "music": true, "effects": true, "muted": false}
+const DEFAULT_SETTINGS := {
+	"language": "", "music": true, "effects": true, "muted": false, "tutorial": false
+}
 
 var _store: SaveStore
 var _trail: Dictionary
@@ -106,6 +108,14 @@ func save_progress(id: String, data: Dictionary) -> void:
 func clear_progress(id: String) -> void:
 	if _boards.erase(id):
 		_save()
+
+
+func tutorial_done() -> bool:
+	return _settings.tutorial
+
+
+func set_tutorial_done(done: bool) -> void:
+	set_setting("tutorial", done)
 
 
 func settings() -> Dictionary:

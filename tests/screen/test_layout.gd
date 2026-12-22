@@ -37,9 +37,8 @@ func test_every_page_fits_every_screen_in_both_languages() -> void:
 			await _check(app, "home %s %s" % [size, language])
 			app.show_calendar()
 			await _check(app, "calendar %s %s" % [size, language])
-			for lesson in 3:
-				app.open_trail(lesson)
-				await _check(app, "lesson %d %s %s" % [lesson + 1, size, language])
+			app.show_tutorial()
+			await _check(app, "tutorial %s %s" % [size, language])
 			app.open_trail(105)
 			app.play_page().press_hint()
 			await _check(app, "play %s %s" % [size, language])

@@ -1,8 +1,15 @@
 extends "res://tests/screen/screen_test_base.gd"
 
 
-func test_hint_shows_then_applies() -> void:
+func _ninth() -> App:
+	_solve_first(8)
 	var app := _app()
+	app.open_trail(8)
+	return app
+
+
+func test_hint_shows_then_applies() -> void:
+	var app := _ninth()
 	_press(app, "Hint")
 	assert_not_null(app.play_page().board_view().hint)
 	assert_eq(app.play_page().state().ruled_out.count(1) + app.play_page().state().nests.size(), 0)
@@ -12,7 +19,7 @@ func test_hint_shows_then_applies() -> void:
 
 
 func test_a_tap_puts_the_hint_away() -> void:
-	var app := _app()
+	var app := _ninth()
 	_press(app, "Hint")
 	app.play_page().tap(3)
 	assert_null(app.play_page().board_view().hint)
@@ -20,14 +27,14 @@ func test_a_tap_puts_the_hint_away() -> void:
 
 
 func test_hints_alone_solve_a_board_without_a_flower() -> void:
-	var app := _app()
+	var app := _ninth()
 	for i in 60:
 		if app.sheet():
 			break
 		app.play_page().press_hint()
 	assert_not_null(app.sheet())
-	assert_false(GameStore.new(PATH).trail_flower(0))
-	assert_true(GameStore.new(PATH).trail_solved(0))
+	assert_false(GameStore.new(PATH).trail_flower(8))
+	assert_true(GameStore.new(PATH).trail_solved(8))
 
 
 func test_restart_asks_first() -> void:
@@ -69,3 +76,13 @@ func test_restart_and_settings_wait_for_the_chicks() -> void:
 	assert_null(app.sheet())
 	app.play_page().board_view().finish_hatching()
 	assert_string_contains(_texts(app.sheet()), "The chicks have hatched!")
+
+
+func test_the_board_shows_what_the_nests_rule_out() -> void:
+	var app := _app()
+	var play := app.play_page()
+	var cell := play.state().board.solution[0]
+	play.tap(cell)
+	play.tap(cell)
+	assert_eq(play.board_view().auto_ruled, play.state().seen())
+	assert_eq(play.board_view().auto_ruled[cell + play.state().board.n], 1)

@@ -27,20 +27,12 @@ WIN_FLOWER,Sin pistas: te ganaste una flor.,No hints: you earned a flower.
 WIN_NEXT,Siguiente nido,Next nest
 WIN_HOME,Volver al campo,Back to the field
 WIN_ALL,Ese era el último nido del campo. ¡Gracias por jugar! Mañana hay otro nido del día.,That was the last nest in the field. Thanks for playing! There is a new daily nest tomorrow.
-LESSON_1,"Hay un solo nido en cada fila, en cada columna y en cada territorio. Tocá dos veces una celda para poner un nido.","There is one nest in every row, every column and every territory. Tap a cell twice to place a nest."
-LESSON_2,"Los nidos no se tocan, ni en diagonal. Tocá una vez para descartar una celda.","Nests never touch, not even diagonally. Tap once to rule a cell out."
-LESSON_3,"Arrastrá el dedo para descartar varias celdas. Si te trabás, pedí una pista.","Drag to rule out several cells. If you get stuck, ask for a hint."
-HELP_1,"Encontrá dónde anida cada tero: un solo nido en cada fila, en cada columna y en cada territorio.","Find where each tero nests: one nest in every row, every column and every territory."
-HELP_2,"Los nidos no se tocan, ni en diagonal. Si ponés dos que no pueden estar juntos, los teros protestan.","Nests never touch, not even diagonally. Place two that can't be together and the teros protest."
-HELP_3,"Un toque descarta la celda, otro pone un nido y otro la vacía. Arrastrá para descartar varias.","One tap rules a cell out, another places a nest, another empties it. Drag to rule out several."
-HELP_4,"Siempre se puede resolver pensando, sin adivinar. Sin pistas, te ganás una flor.","Every field can be solved by thinking, never by guessing. Use no hints and you earn a flower."
-HELP_KEYS,"Teclado: flechas para moverte, espacio para marcar, U para deshacer, H para una pista.","Keyboard: arrows to move, space to mark, U to undo, H for a hint."
 HINT_ONLY_ROW,A esta fila le queda un solo lugar: ahí va el nido.,This row has only one place left: the nest goes there.
 HINT_ONLY_COLUMN,A esta columna le queda un solo lugar: ahí va el nido.,This column has only one place left: the nest goes there.
 HINT_ONLY_TERRITORY,A este territorio le queda un solo lugar: ahí va el nido.,This territory has only one place left: the nest goes there.
-HINT_FITS_ROW,"El nido de esta fila cae siempre en el mismo territorio: descartá el resto del territorio.","This row's nest always falls in the same territory: rule out the rest of the territory."
-HINT_FITS_COLUMN,"El nido de esta columna cae siempre en el mismo territorio: descartá el resto del territorio.","This column's nest always falls in the same territory: rule out the rest of the territory."
-HINT_FITS_TERRITORY,"Este territorio entra en una sola línea y su nido va ahí: descartá el resto de la línea.","This territory fits in a single line, so its nest goes there: rule out the rest of the line."
+HINT_FITS_ROW,El nido de esta fila cae siempre en el mismo territorio: descartá el resto del territorio.,This row's nest always falls in the same territory: rule out the rest of the territory.
+HINT_FITS_COLUMN,El nido de esta columna cae siempre en el mismo territorio: descartá el resto del territorio.,This column's nest always falls in the same territory: rule out the rest of the territory.
+HINT_FITS_TERRITORY,Este territorio entra en una sola línea y su nido va ahí: descartá el resto de la línea.,"This territory fits in a single line, so its nest goes there: rule out the rest of the line."
 HINT_ROOM_ROW,Un nido en las celdas marcadas dejaría a esta fila sin lugar: descartalas.,A nest in the marked cells would leave this row with no room: rule them out.
 HINT_ROOM_COLUMN,Un nido en las celdas marcadas dejaría a esta columna sin lugar: descartalas.,A nest in the marked cells would leave this column with no room: rule them out.
 HINT_ROOM_TERRITORY,Un nido en las celdas marcadas dejaría a este territorio sin lugar: descartalas.,A nest in the marked cells would leave this territory with no room: rule them out.
@@ -57,5 +49,19 @@ SOUND_MUTE,Silenciar,Mute
 SOUND_UNMUTE,Activar el sonido,Unmute
 FACT_1,"El tero anida en el suelo. Suele poner tres o cuatro huevos manchados, difíciles de ver entre el pasto.","Teros nest on the ground. They usually lay three or four spotted eggs, hard to see in the grass."
 FACT_2,Los pichones nacen con los ojos abiertos y a las pocas horas ya caminan.,Tero chicks hatch with their eyes open and can walk within hours.
-FACT_3,"El tero grita lejos del nido para despistar. Lo cuenta el Martín Fierro: «En un lao pegan los gritos / y en otro tienen los güevos».","Teros scream away from their nest to mislead intruders. The poem Martín Fierro says it: they cry out in one place and keep their eggs in another."
+FACT_3,El tero grita lejos del nido para despistar. Lo cuenta el Martín Fierro: «En un lao pegan los gritos / y en otro tienen los güevos».,Teros scream away from their nest to mislead intruders. The poem Martín Fierro says it: they cry out in one place and keep their eggs in another.
 FACT_4,"Los huevos del tero son puntiagudos, y eso evita que rueden fuera del nido.","A tero's eggs are pointed, which keeps them from rolling out of the nest."
+NEXT_STEP,Próximo paso,Next step
+CONTINUE,Seguir,Continue
+SKIP,Saltar,Skip
+NOT_HERE,Acá no: probá en las celdas marcadas.,Not here: try the lit cells.
+TUTORIAL_FIELD,"Este es el campo de los teros. Las líneas gruesas lo dividen en territorios, cada uno con su pasto.","This is the teros' field. The thick lines split it into territories, each with its own ground."
+TUTORIAL_RULES,"Hay 5 nidos escondidos: uno en cada fila, uno en cada columna y uno en cada territorio. Y dos nidos nunca se tocan, ni en diagonal.","There are 5 hidden nests: one in every row, one in every column and one in every territory. And two nests never touch, not even diagonally."
+TUTORIAL_FIRST,"Este territorio tiene una sola celda, así que su nido va ahí. Tocala dos veces: el primer toque deja una huella, el segundo pone el nido.","This territory has a single cell, so its nest goes there. Tap it twice: the first tap leaves a footprint, the second places the nest."
+TUTORIAL_SEEN,"Un nido descarta su fila, su columna, su territorio y las celdas de alrededor. El juego deja ahí huellas claras: en esas celdas no hay otro nido.","A nest rules out its row, its column, its territory and the cells around it. The game leaves light footprints there: no other nest can go in those cells."
+TUTORIAL_TRY,"Probá: poné un nido en la celda marcada, en la misma fila que el otro. Como ya está descartada, alcanza con un toque.","Try it: place a nest on the lit cell, in the same row as the other one. It is already ruled out, so one tap will do."
+TUTORIAL_SCREAM,"¡Los teros gritan! Esos dos nidos rompen una regla. Si te pasa jugando, sacá uno: tocalo otra vez. Este ya lo sacamos.","The teros scream! Those two nests break a rule. If it happens while you play, take one out by tapping it again. We took this one out."
+TUTORIAL_FITS,"El territorio marcado está todo en la primera columna, así que el nido de esa columna es suyo. Descartá el resto de la columna: tocá cada celda o arrastrá el dedo.","The lit territory lies all in the first column, so that column's nest is its. Rule out the rest of the column: tap each cell or drag your finger."
+TUTORIAL_ONLY,A la primera fila le queda un solo lugar libre: ahí va su nido. Tocalo dos veces.,The first row has only one free place left: its nest goes there. Tap it twice.
+TUTORIAL_DONE,"¡Ya sabés jugar! Cada campo se resuelve así, paso a paso, pensando y sin adivinar.","You know how to play! Every field is solved like this, step by step, by thinking and never by guessing."
+HELP_KEYS,"Teclado: flechas para moverte, espacio para marcar, U para deshacer, H para una pista.","Keyboard: arrows to move, space to mark, U to undo, H for a hint."

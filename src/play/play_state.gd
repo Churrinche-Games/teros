@@ -21,12 +21,13 @@ static func start(b: Board) -> PlayState:
 	return s
 
 
-## Empty, then ruled out, then a nest, then empty again.
+## Empty, then ruled out, then a nest, then empty again. A cell a nest already rules out goes
+## straight to a nest.
 func tap(cell: int) -> void:
 	_remember()
 	if nests.has(cell):
 		nests.remove_at(nests.find(cell))
-	elif ruled_out[cell]:
+	elif ruled_out[cell] or seen()[cell]:
 		ruled_out[cell] = 0
 		nests.append(cell)
 	else:
@@ -47,6 +48,20 @@ func stroke_begin(cell: int) -> void:
 func stroke_to(cell: int) -> void:
 	if _stroke >= 0 and not nests.has(cell):
 		ruled_out[cell] = _stroke
+
+
+## 1 for each cell a nest rules out: its row, column, territory and the cells around it. Worked out
+## from the nests each time, never saved.
+func seen() -> PackedByteArray:
+	var out := PackedByteArray()
+	out.resize(board.n * board.n)
+	for nest in nests:
+		for cell in out.size():
+			if cell != nest and board.sees(nest, cell):
+				out[cell] = 1
+	for nest in nests:
+		out[nest] = 0
+	return out
 
 
 func undo() -> bool:
@@ -91,11 +106,13 @@ func is_solved() -> bool:
 	return nests.size() == board.n and clashes().is_empty()
 
 
-## The next thing a person could work out; a mistake comes first. Null once solved.
-func hint() -> Hint:
+## The next thing a person could work out; a mistake comes first. Null once solved. A free hint
+## (the next steps of the first boards) keeps the flower.
+func hint(costs := true) -> Hint:
 	if is_solved():
 		return null
-	hints_used = true
+	if costs:
+		hints_used = true
 	for cell in nests:
 		if not board.is_solution_cell(cell):
 			return Hint.mistake(cell, true)

@@ -30,3 +30,11 @@ func test_the_board_is_square_in_a_tall_space() -> void:
 func test_no_board_no_cell() -> void:
 	_view.board = null
 	assert_eq(_view.cell_at(Vector2(1, 1)), -1)
+
+
+func test_footprints_the_nests_make_are_drawn_apart() -> void:
+	var seen := PackedByteArray()
+	seen.resize(25)
+	seen[3] = 1
+	_view.auto_ruled = seen
+	assert_eq(_view.auto_ruled[3], 1)

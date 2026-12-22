@@ -1,6 +1,6 @@
 class_name PlayPage
 extends Page
-## A board being played: the board, a line of text (the lesson or the hint) and the tools.
+## A board being played: the board, a line of text (the hint) and the tools.
 
 ## After every move.
 signal changed
@@ -18,7 +18,8 @@ const TEXT_H := 156.0
 const CHROME := HEADER_H + COUNT_H + TEXT_H + BUTTON_H + GAP * 6
 
 var _state: PlayState
-var _lesson: String
+## The first boards' hints are free next steps.
+var _free_hints := false
 var _board: BoardView
 var _count: Label
 var _text: Label
@@ -27,9 +28,9 @@ var _hint: Button
 var _steps := 0
 
 
-func setup(state: PlayState, title: String, lesson: String) -> void:
+func setup(state: PlayState, title: String, free_hints: bool) -> void:
 	_state = state
-	_lesson = lesson
+	_free_hints = free_hints
 	_add_header(title, true)
 	_add_spacer()
 	_count = _new_label("")
@@ -143,7 +144,7 @@ func press_hint() -> void:
 			_sound_step()
 		_moved()
 		return
-	_board.hint = _state.hint()
+	_board.hint = _state.hint(not _free_hints)
 	sounded.emit(&"hint")
 	_refresh()
 	changed.emit()
@@ -218,8 +219,12 @@ func _moved() -> void:
 func _refresh() -> void:
 	_board.nests = _state.nests.duplicate()
 	_board.ruled_out = _state.ruled_out.duplicate()
+	_board.auto_ruled = _state.seen()
 	_board.clashes = _state.clashes()
 	_count.text = tr("NESTS_COUNT") % [_state.nests.size(), _state.board.n]
 	_undo.disabled = not _state.can_undo()
-	_hint.text = tr("HINT_APPLY" if _board.hint else "HINT")
-	_text.text = tr(_board.hint.text_key) if _board.hint else (tr(_lesson) if _lesson else "")
+	if _board.hint:
+		_hint.text = tr("HINT_APPLY")
+	else:
+		_hint.text = tr("NEXT_STEP" if _free_hints else "HINT")
+	_text.text = tr(_board.hint.text_key) if _board.hint else ""

@@ -17,6 +17,7 @@ func before_each() -> void:
 		DirAccess.remove_absolute(PATH + f)
 	var store := GameStore.new(PATH)
 	store.set_setting("language", "en")
+	store.set_tutorial_done(true)
 
 
 func after_each() -> void:

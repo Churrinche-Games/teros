@@ -16,6 +16,8 @@ const CLASH := Color("#c0392b")
 const SHADE := Color("#3f3128", 0.5)
 const TARGET := Color("#b5532a")
 ## How long the screaming teros stay.
+## The footprints the nests make by themselves.
+const AUTO_ALPHA := 0.4
 const SCREAM_TIME := 1.1
 ## Hatching: from one egg to the next, a chick coming out, and a look at all of them.
 const HATCH_EVERY := 0.13
@@ -38,6 +40,11 @@ var nests := PackedInt32Array():
 var ruled_out := PackedByteArray():
 	set(value):
 		ruled_out = value
+		queue_redraw()
+## 1 for each cell the nests rule out by themselves: drawn fainter than the player's footprints.
+var auto_ruled := PackedByteArray():
+	set(value):
+		auto_ruled = value
 		queue_redraw()
 ## The nests that break a rule.
 var clashes := PackedInt32Array():
@@ -191,10 +198,17 @@ func _draw() -> void:
 	for cell in board.n * board.n:
 		_draw_ground(cell)
 	_draw_lines(s)
-	for cell in ruled_out.size():
-		if ruled_out[cell] and not nests.has(cell):
+	for cell in board.n * board.n:
+		if nests.has(cell):
+			continue
+		var alpha := 0.0
+		if cell < ruled_out.size() and ruled_out[cell]:
+			alpha = 0.85
+		elif cell < auto_ruled.size() and auto_ruled[cell]:
+			alpha = AUTO_ALPHA
+		if alpha > 0.0:
 			draw_texture_rect(
-				FOOTPRINT, _cell_rect(cell).grow(-s * 0.14), false, Color(1, 1, 1, 0.85)
+				FOOTPRINT, _cell_rect(cell).grow(-s * 0.14), false, Color(1, 1, 1, alpha)
 			)
 	for cell in nests:
 		var r := _cell_rect(cell)
