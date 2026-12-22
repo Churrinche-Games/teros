@@ -201,3 +201,13 @@ Ends at a **release candidate**, as with Comealfajores: the game complete, check
 - **2026-12-21 Nest approved** (Juan): art checkpoint 1 is done.
 - **2026-12-21 Art checkpoint 2 skipped:** Juan asked for the drawings and everything else before checking, so he reviews the birds on the finished release candidate.
 - **2026-12-21 Seen while building** (my calls): a solved board is marked with its chick on the trail and in the calendar; the mute and settings buttons are icons on every page, so long dates fit; the calendar is a page of its own.
+
+## Tutorial and automatic footprints (2026-12-22)
+
+Juan played the release candidate and didn't learn the rules or where to start; he ended up guessing. Three changes (approved by Juan, 2026-12-22):
+
+- **Automatic footprints.** The cells a nest rules out (its row, column, territory and the cells touching it) show faint footprints by themselves. They are derived, never saved; the player's own footprints stay darker. Tapping a cell with an automatic footprint places a nest at once (it will clash, and the teros scream). Replaces the non-goal "automatic marking".
+- **A guided tutorial** before board 1 on the first launch, and from Settings → "Cómo se juega" (it replaces the help sheet). One hand-made 5×5 board (`AAAAA/AAABA/CAADA/CAADD/EEEDD`): the territories, the rules, a one-cell territory, what a nest rules out, a clash the player makes on purpose, a territory inside one column, a row with one place left, then the rest guided by the logic solver's steps. Only the cells of the current step take taps. Skippable. The lines under boards 1–3 go away.
+- **"Próximo paso" on the 5×5 boards** (trail boards 1–8): the hint button lights up the next step and explains it; it doesn't cost the flower. From board 9 on, it is the normal hint.
+
+Approaches considered: illustrated cards (rejected: reading is what failed), a coach on the real first boards only (kept, lighter, as "Próximo paso"), hands-on lessons (chosen).
