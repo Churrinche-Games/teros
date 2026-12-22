@@ -4,7 +4,7 @@ The build plan ends at a release candidate: the game complete, all checks passin
 (`tools/store.sh` → `build/store/`), the listings (`docs/store/`), the privacy policy text
 (`docs/privacy-policy.md`) and both builds. These steps need Juan's accounts or approval. In order:
 
-**Status (2026-12-21):** release candidate, waiting for Juan to play it. Nothing is published or pushed.
+**Status (2026-12-22):** release candidate, played and approved by Juan. Nothing is published or pushed.
 
 1. **Repo:** create `github.com/Churrinche-Games/teros` and push `main` (commits already use the
    noreply address). Check that the About screen's source link and the Feedback screen's issues link
