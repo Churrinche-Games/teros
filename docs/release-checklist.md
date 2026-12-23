@@ -5,7 +5,9 @@ The build plan ends at a release candidate: the game complete, all checks passin
 (`docs/privacy-policy.md`) and both builds. These steps need Juan's accounts or approval. In order:
 
 **Status (2026-12-22):** release candidate, played and approved by Juan. Done: the repo (step 1), the
-privacy policy (step 2) and itch.io (step 6, public since 2026-12-23). Next: Google Play (steps 3 to 5).
+privacy policy (step 2) and itch.io (step 6, public since 2026-12-23). Google Play too
+(steps 3 to 5, in production since 2026-12-23: https://play.google.com/store/apps/details?id=com.churrinche.teros).
+Next: the kit (step 7).
 
 1. **Repo:** create `github.com/Churrinche-Games/teros` and push `main` (commits already use the
    noreply address). Check that the About screen's source link and the Feedback screen's issues link
