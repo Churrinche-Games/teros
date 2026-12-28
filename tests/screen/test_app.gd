@@ -96,3 +96,19 @@ func test_play_build_has_no_support() -> void:
 	var itch := _app(Vector2i(720, 1280), &"itch")
 	itch.show_settings()
 	assert_not_null(_button(itch.sheet(), "Support"))
+
+
+func test_more_games_opens_the_sites_page() -> void:
+	var app := _app()
+	app.show_settings()
+	var opened: Array[String] = []
+	KitLinks.opener = func(url: String) -> void: opened.append(url)
+	_button(app.sheet(), "More games").pressed.emit()
+	KitLinks.opener = OS.shell_open
+	assert_eq(
+		opened,
+		(
+			["https://churrinche-games.github.io/mas-juegos/?game=teros&store=play&lang=en"]
+			as Array[String]
+		)
+	)

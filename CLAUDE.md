@@ -7,7 +7,7 @@ A small, free, open-source, Argentine-themed game by Churrinche Games, made with
 ## Repo
 
 - Local git only, no remote. Pushing anywhere happens only when Juan says so. The future home is `github.com/churrinche-games/teros` (public).
-- Created from Churrinche kit `v0.8.1`. The kit is vendored: `addons/churrinche_kit`, `addons/gut` and the skills listed in `.claude/skills/.kit-skills` are **never edited here**. Fix things in `~/src/game-kit`, tag a kit release, then run `~/src/game-kit/tools/sync-kit.sh <tag> .` here and commit.
+- Created from Churrinche kit `v1.0.0`. The kit is vendored: `addons/churrinche_kit`, `addons/gut` and the skills listed in `.claude/skills/.kit-skills` are **never edited here**. Fix things in `~/src/game-kit`, tag a kit release, then run `~/src/game-kit/tools/sync-kit.sh <tag> .` here and commit.
 - Android package: `com.churrinche.teros`. It is permanent once the game is on Google Play.
 
 ## Environment

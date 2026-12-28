@@ -435,8 +435,7 @@ func show_settings() -> void:
 	var info := KitGameInfo.from_file()
 	var build := store_override if store_override else KitGameInfo.store()
 	s.add_button(tr("KIT_ABOUT"), _show_about.bind(info))
-	if KitPages.has_more_games(SLUG, build):
-		s.add_button(tr("KIT_MORE_GAMES"), _fill_sheet.bind(KitPages.more_games.bind(SLUG, build)))
+	s.add_link(tr("KIT_MORE_GAMES"), KitGames.page_url(SLUG, build, TranslationServer.get_locale()))
 	if KitPages.has_feedback(info):
 		s.add_button(tr("KIT_FEEDBACK"), _fill_sheet.bind(KitPages.feedback.bind(info)))
 	if KitPages.has_support(info, build):
